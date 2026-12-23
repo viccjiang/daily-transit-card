@@ -1,0 +1,50 @@
+name: 每日流日卡
+
+on:
+  schedule:
+    # UTC 22:17 = 台灣時間隔天 06:17。避開整點，減少排程壅塞造成的延遲。
+    - cron: '17 22 * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: daily-card
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      # 這個 job 能寫入 repo，所以 action 固定到完整 commit，避免標籤被改指到其他程式。
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # 寫入憑證只在最後推送時提供，不留給安裝與計算步驟。
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci --omit=dev --ignore-scripts
+
+      - name: 計算流日並更新卡片
+        run: npm run update
+
+      - name: 提交變更
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add README.md cards
+          if git diff --cached --quiet; then
+            echo "今天的卡片已是最新"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: 更新 $(TZ=Asia/Taipei date +%F) 流日卡"
+          gh auth setup-git
+          git push

@@ -1,0 +1,10 @@
+{
+  "2026-12-23": {"sun":271.6613,"moon":83.6416,"mercury":266.442,"venus":225.293,"mars":158.5187,"jupiter":146.8457,"saturn":8.0742,"uranus":62.5815,"neptune":1.6453,"pluto":304.1079,"northNode":321.6759},
+  "2026-12-31": {"sun":279.8107,"moon":198.2494,"mercury":279.1008,"venus":232.9911,"mars":159.8124,"jupiter":146.4722,"saturn":8.3134,"uranus":62.3175,"neptune":1.7127,"pluto":304.3368,"northNode":321.4696},
+  "2027-01-01": {"sun":280.83,"moon":210.9055,"mercury":280.7045,"venus":233.991,"mars":159.9268,"jupiter":146.4115,"saturn":8.3512,"uranus":62.2871,"neptune":1.7237,"pluto":304.3664,"northNode":321.4346},
+  "2027-03-21": {"sun":0.645,"moon":168.1658,"mercury":333.4223,"venus":324.1722,"mars":141.7027,"jupiter":137.7939,"saturn":15.5101,"uranus":62.4052,"neptune":3.9531,"pluto":306.6569,"northNode":320.0172},
+  "2027-06-15": {"sun":84.1869,"moon":223.7713,"mercury":95.553,"venus":68.5091,"mars":164.0395,"jupiter":142.5089,"saturn":25.3896,"uranus":66.8763,"neptune":6.4962,"pluto":306.8648,"northNode":312.6682},
+  "2027-09-23": {"sun":180.2435,"moon":91.1351,"mercury":206.3405,"venus":191.7753,"mars":224.3195,"jupiter":162.6908,"saturn":26.26,"uranus":69.9279,"neptune":5.3804,"pluto":304.8873,"northNode":310.231},
+  "2027-11-24": {"sun":241.9679,"moon":196.7875,"mercury":232.2097,"venus":268.7614,"mars":269.0354,"jupiter":173.9772,"saturn":21.7993,"uranus":68.1788,"neptune":3.9763,"pluto":305.0748,"northNode":304.5867},
+  "2027-12-31": {"sun":279.5673,"moon":319.7471,"mercury":290.8059,"venus":314.3944,"mars":297.52,"jupiter":177.2887,"saturn":21.0714,"uranus":66.7107,"neptune":3.9275,"pluto":305.9507,"northNode":302.3961}
+}

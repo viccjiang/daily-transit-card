@@ -1,0 +1,22 @@
+{
+  "name": "daily-transit-card",
+  "version": "0.1.0",
+  "description": "每天自動更新的人類圖流日卡",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "update": "node src/update.ts",
+    "test": "node --test",
+    "typecheck": "tsc"
+  },
+  "dependencies": {
+    "astronomia": "4.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "typescript": "5.9"
+  }
+}

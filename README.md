@@ -1,0 +1,63 @@
+# 每日人類圖流日卡
+
+每天早上自動更新的人類圖流日。流日是當天天體落在 64 閘門的位置，所有人都一樣，不是個人圖。
+
+<!-- card:start -->
+<img src="cards/2026/12-23.svg" width="600" alt="2026-12-23 人類圖流日卡，重點同下方文字">
+
+### 2026-12-23 星期三
+
+- 太陽 10.4 **自我行為**（履卦）：自愛與行為的模範。
+- 地球 15.4 **極端**（謙卦）：人類愛的多元韻律。
+- 月亮 12.2 **謹慎**（否卦）：表達的審慎時機。
+- 接通的通道 10-20 **覺醒**：自愛與當下覺察的整合通道。
+<!-- card:end -->
+
+所有卡片都收在 [cards/](cards/)。
+
+## 卡片怎麼看
+
+- `10.4` 是第 10 閘門第 4 爻。旁邊是閘門對應的易經卦象，紫色那一爻就是當天的爻，由下往上數。
+- 人體圖上的紫色圓點是有天體經過的閘門。通道兩端的閘門都有天體時，通道就會接通，兩端的能量中心也會上色。
+- 位置以台灣時間 20:00（UTC 12:00）計算。月亮移動得快，同一天的其他時間可能落在別的閘門或爻。
+
+## 放到其他地方
+
+`cards/latest.svg` 永遠是最新一張，可以嵌進個人首頁或其他 README（repo 公開時才讀得到）：
+
+```markdown
+![今日流日卡](https://raw.githubusercontent.com/viccjiang/daily-transit-card/main/cards/latest.svg)
+```
+
+## 運作方式
+
+GitHub Actions 每天台灣時間 06:17 左右計算當天的流日，產生 SVG 並更新這份 README。計算全在本機完成，不呼叫外部 API。排程可能延遲，漏跑的日子會在下次執行時補上卡片。
+
+| 位置 | 內容 |
+| --- | --- |
+| `src/ephemeris/` | 13 個天體的黃經計算，以及閘門、爻與通道的對應 |
+| `src/bodygraph/` | 人體圖版面與繪製 |
+| `src/card.ts` | 卡片排版 |
+| `src/text.json` | 閘門與通道的中文文案 |
+| `src/update.ts` | 產生卡片並更新 README |
+
+## 本機開發
+
+需要 Node.js 24 以上。
+
+```bash
+npm install
+npm run update
+npm test
+npm run typecheck
+```
+
+預覽其他日期（PowerShell）。這也會改寫 README，看完再執行一次 `npm run update` 就會換回今天：
+
+```powershell
+$env:CARD_DATE='2027-01-01'; npm run update; Remove-Item Env:CARD_DATE
+```
+
+## 致謝
+
+天文計算使用 [astronomia](https://github.com/commenthol/astronomia)（MIT）。
