@@ -1,19 +1,20 @@
 import { CHANNELS, GATE_TO_CENTER, type CenterName } from '../ephemeris/gate-channels.ts';
 import type { Transit } from '../ephemeris/transit.ts';
-import { COLOR, MONO, text } from '../svg.ts';
+import { COLOR, text } from '../svg.ts';
 import {
-  CENTER_COLORS,
   CENTERS,
   channelHalves,
   curvePath,
   FIGURE_PATH,
+  GATE_LABEL,
   GATES,
   INTEGRATION,
   INTEGRATION_GATES,
+  labelPoint,
   roundedPolygon,
 } from './layout.ts';
 
-export const BADGE_RADIUS = 13;
+const CHANNEL_WIDTH = 7;
 
 interface Segment {
   d: string;
@@ -58,26 +59,28 @@ export function renderBodyGraph({ bodies, definedCenters }: Transit): string {
 
   const stroke = (d: string, color: string, width: number) =>
     `<path d="${d}" fill="none" stroke="${color}" stroke-width="${width}" stroke-linecap="round"/>`;
-  // 先畫完所有底槽再上色，交叉處的亮線才不會被切斷。
+  // 底槽與亮線同寬，沒接通的通道也看得出完整走向。先畫完所有底槽再上色，交叉處的亮線才不會被切斷。
   const channels = [
-    ...segments.map((s) => stroke(s.d, COLOR.channelTrack, 8)),
-    ...segments.filter((s) => s.active).map((s) => stroke(s.d, COLOR.channel, 8)),
+    ...segments.map((s) => stroke(s.d, COLOR.track, CHANNEL_WIDTH)),
+    ...segments.filter((s) => s.active).map((s) => stroke(s.d, COLOR.light, CHANNEL_WIDTH)),
   ];
 
   const centers = (Object.keys(CENTERS) as CenterName[]).map((name) => {
     const defined = definedCenters.has(name);
-    const fill = defined ? CENTER_COLORS[name] : COLOR.bg;
-    const border = defined ? CENTER_COLORS[name] : COLOR.hexagramLine;
-    return `<path d="${roundedPolygon(CENTERS[name], 18)}" fill="${fill}" stroke="${border}" stroke-width="2"/>`;
+    return `<path d="${roundedPolygon(CENTERS[name], 14)}" fill="${defined ? COLOR.pale : COLOR.disc}" stroke="${defined ? COLOR.pale : COLOR.faint}" stroke-width="2"/>`;
   });
 
-  const gates = Object.entries(GATES).map(([key, [x, y]]) => {
+  // 64 個閘門全部標出：當天啟動的大而亮，其餘縮小並調暗。
+  const gates = Object.keys(GATES).map((key) => {
     const gate = Number(key);
-    const on = active.has(gate);
-    const fill = on ? COLOR.bg : definedCenters.has(GATE_TO_CENTER[gate]!) ? COLOR.gateOnCenter : COLOR.gateInactive;
-    const label = text(x, y + 5, key, { size: on ? 16 : 14, weight: on ? 700 : 500, fill, font: MONO, anchor: 'middle' });
-    return on ? `<circle cx="${x}" cy="${y}" r="${BADGE_RADIUS}" fill="${COLOR.accent}"/>${label}` : label;
+    const center = GATE_TO_CENTER[gate]!;
+    const defined = definedCenters.has(center);
+    const [x, y] = labelPoint(gate, center);
+    const style = active.has(gate)
+      ? { size: GATE_LABEL.size, weight: 500, fill: defined ? COLOR.disc : COLOR.light }
+      : { size: 19, weight: 400, fill: defined ? COLOR.dimOnPale : COLOR.dim };
+    return text(x, y + style.size * 0.36, key, { ...style, anchor: 'middle' });
   });
 
-  return [`<path d="${FIGURE_PATH}" fill="${COLOR.silhouette}"/>`, ...channels, ...centers, ...gates].join('\n');
+  return [`<path d="${FIGURE_PATH}" fill="${COLOR.body}"/>`, ...channels, ...centers, ...gates].join('\n');
 }

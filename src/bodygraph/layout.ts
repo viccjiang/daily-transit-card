@@ -35,19 +35,6 @@ export const CENTERS: Record<CenterName, Point[]> = {
   Root: [[MID - 66, 880], [MID + 66, 880], [MID + 66, 1000], [MID - 66, 1000]],
 };
 
-/** 已接通中心的填色，沿用人類圖查詢網站的配色。 */
-export const CENTER_COLORS: Record<CenterName, string> = {
-  Head: '#F5E0A0',
-  Ajna: '#C5D5A8',
-  Throat: '#D4B98F',
-  G: '#EFCD9C',
-  Heart: '#E89A96',
-  Sacral: '#F0A39A',
-  Spleen: '#C7AD86',
-  SolarPlexus: '#D8C59B',
-  Root: '#C7AD86',
-};
-
 /** 64 個閘門的位置，也是通道的端點。 */
 export const GATES: Record<number, Point> = {
   // Head
@@ -81,6 +68,39 @@ export const GATES: Record<number, Point> = {
   54: [SIDE_L, 926], 38: [SIDE_L, 954], 58: [SIDE_L, 982],
   19: [SIDE_R, 926], 39: [SIDE_R, 954], 41: [SIDE_R, 982],
 };
+
+/** 點在凸多邊形內的深度：正值為距離最近邊緣多遠，負值代表在外面。與頂點順序無關。 */
+export function depthInside(point: Point, shape: Point[]): number {
+  const centroid: Point = [
+    shape.reduce((sum, p) => sum + p[0], 0) / shape.length,
+    shape.reduce((sum, p) => sum + p[1], 0) / shape.length,
+  ];
+  const distances = shape.map((a, i) => {
+    const b = shape[(i + 1) % shape.length]!;
+    const side = ([x, y]: Point) =>
+      ((b[0] - a[0]) * (y - a[1]) - (b[1] - a[1]) * (x - a[0])) / Math.hypot(b[0] - a[0], b[1] - a[1]);
+    return side(point) * Math.sign(side(centroid));
+  });
+  return Math.min(...distances);
+}
+
+/** 閘門數字的字級與佔用的寬高。 */
+export const GATE_LABEL = { size: 25, width: 26, height: 18 };
+
+/** 閘門數字的位置：通常就在通道端點上，會壓到邊緣時才往中心內側移，剛好夠就停。 */
+export function labelPoint(gate: number, center: CenterName): Point {
+  const [x, y] = GATES[gate]!;
+  const shape = CENTERS[center];
+  const dx = shape.reduce((sum, p) => sum + p[0], 0) / shape.length - x;
+  const dy = shape.reduce((sum, p) => sum + p[1], 0) / shape.length - y;
+  const [w, h] = [GATE_LABEL.width / 2, GATE_LABEL.height / 2];
+  const at = (t: number): Point => [x + dx * t, y + dy * t];
+  const fits = ([px, py]: Point) =>
+    [[-w, -h], [w, -h], [w, h], [-w, h]].every(([cx, cy]) => depthInside([px + cx!, py + cy!], shape) >= 4);
+  let t = 0;
+  while (t < 0.5 && !fits(at(t))) t += 0.01;
+  return at(t);
+}
 
 /** 三次貝茲曲線：起點、兩個控制點、終點。 */
 export type Curve = readonly [Point, Point, Point, Point];

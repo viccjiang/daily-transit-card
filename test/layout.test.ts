@@ -6,45 +6,40 @@ import {
   channelHalves,
   type Curve,
   CURVES,
+  depthInside,
+  GATE_LABEL,
   GATES,
   INTEGRATION,
   INTEGRATION_GATES,
+  labelPoint,
   type Point,
   SIZE,
   splitCurve,
 } from '../src/bodygraph/layout.ts';
-import { BADGE_RADIUS, integrationState } from '../src/bodygraph/render.ts';
+import { integrationState } from '../src/bodygraph/render.ts';
 import { CHANNELS, GATE_TO_CENTER } from '../src/ephemeris/gate-channels.ts';
 
-/** 點在凸多邊形內的深度：正值為距離最近邊緣多遠，負值代表在外面。與頂點順序無關。 */
-function depthInside(point: Point, shape: Point[]): number {
-  const centroid: Point = [
-    shape.reduce((sum, p) => sum + p[0], 0) / shape.length,
-    shape.reduce((sum, p) => sum + p[1], 0) / shape.length,
-  ];
-  const distances = shape.map((a, i) => {
-    const b = shape[(i + 1) % shape.length]!;
-    const side = ([x, y]: Point) =>
-      ((b[0] - a[0]) * (y - a[1]) - (b[1] - a[1]) * (x - a[0])) / Math.hypot(b[0] - a[0], b[1] - a[1]);
-    return side(point) * Math.sign(side(centroid));
-  });
-  return Math.min(...distances);
-}
+const labels = Object.keys(GATES).map((key) => {
+  const center = GATE_TO_CENTER[Number(key)]!;
+  return { gate: key, center, point: labelPoint(Number(key), center) };
+});
 
-test('64 個閘門的圓底都完整落在所屬中心內', () => {
-  assert.equal(Object.keys(GATES).length, 64);
-  for (const [gate, point] of Object.entries(GATES)) {
-    const depth = depthInside(point, CENTERS[GATE_TO_CENTER[Number(gate)]!]);
-    assert.ok(depth >= BADGE_RADIUS, `閘門 ${gate} 距離邊緣只有 ${depth.toFixed(1)}`);
+test('64 個閘門的數字都完整落在所屬中心內', () => {
+  assert.equal(labels.length, 64);
+  const [w, h] = [GATE_LABEL.width / 2, GATE_LABEL.height / 2];
+  for (const { gate, center, point: [x, y] } of labels) {
+    for (const corner of [[x - w, y - h], [x + w, y - h], [x + w, y + h], [x - w, y + h]] as Point[]) {
+      const depth = depthInside(corner, CENTERS[center]);
+      assert.ok(depth >= 3, `閘門 ${gate} 距離邊緣只有 ${depth.toFixed(1)}`);
+    }
   }
 });
 
-test('閘門的圓底互不重疊', () => {
-  const entries = Object.entries(GATES);
-  entries.forEach(([a, p], i) => {
-    for (const [b, q] of entries.slice(i + 1)) {
-      const distance = Math.hypot(p[0] - q[0], p[1] - q[1]);
-      assert.ok(distance >= BADGE_RADIUS * 2, `閘門 ${a}、${b} 只相距 ${distance.toFixed(1)}`);
+test('閘門的數字互不重疊', () => {
+  labels.forEach(({ gate: a, point: p }, i) => {
+    for (const { gate: b, point: q } of labels.slice(i + 1)) {
+      const apart = Math.abs(p[0] - q[0]) >= GATE_LABEL.width + 4 || Math.abs(p[1] - q[1]) >= GATE_LABEL.height;
+      assert.ok(apart, `閘門 ${a}、${b} 重疊`);
     }
   });
 });

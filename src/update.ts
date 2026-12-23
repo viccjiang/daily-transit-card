@@ -27,7 +27,7 @@ for (const d of past) {
 const { main, channels } = describe(transit);
 const recent = past.slice(-7).reverse();
 const block = [
-  `<img src="${cardPath(date)}" width="600" alt="${date} 人類圖流日卡，重點同下方文字">`,
+  `<img src="${cardPath(date)}" width="100%" alt="${date} 人類圖流日卡，重點同下方文字">`,
   '',
   `### ${date} ${weekday(date)}`,
   '',
