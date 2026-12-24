@@ -5,8 +5,8 @@
 <!-- card:start -->
 <p align="center">
 <picture>
-<source media="(max-width: 1011px)" srcset="cards/2026/12-24-portrait.svg">
-<img src="cards/2026/12-24.svg" alt="2026-12-24 人類圖流日卡，重點同下方文字">
+<source media="(min-width: 1012px)" srcset="cards/2026/12-24.svg">
+<img src="cards/2026/12-24-portrait.svg" alt="2026-12-24 人類圖流日卡，重點同下方文字">
 </picture>
 </p>
 

@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { existsSync, readFileSync } from 'node:fs';
 import test from 'node:test';
 import { SIZE } from '../src/bodygraph/layout.ts';
 import { datesBetween, momentOf } from '../src/dates.ts';
@@ -63,4 +64,13 @@ test('直式的天體標籤不重疊、不超出版面，也不壓到人體圖',
 test('直式也標出全部 64 個閘門', () => {
   const gates = [...card('2026-12-24').matchAll(/font-size="(?:26|21)"[^>]*text-anchor="middle">(\d+)<\/text>/g)].map((m) => m[1]);
   assert.equal(new Set(gates).size, 64);
+});
+
+test('README 預設顯示直式，只有電腦寬度才換成橫式', () => {
+  const root = new URL('../', import.meta.url);
+  const readme = readFileSync(new URL('README.md', root), 'utf8');
+  const [, landscape] = readme.match(/<source media="\(min-width: 1012px\)" srcset="(cards\/\d{4}\/\d\d-\d\d\.svg)">/)!;
+  const [, portrait] = readme.match(/<img src="(cards\/\d{4}\/\d\d-\d\d-portrait\.svg)"/)!;
+  assert.equal(portrait, landscape!.replace('.svg', '-portrait.svg'));
+  for (const path of [landscape!, portrait!]) assert.ok(existsSync(new URL(path, root)), path);
 });
