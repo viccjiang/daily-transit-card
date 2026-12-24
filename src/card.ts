@@ -1,6 +1,6 @@
 import { SIZE } from './bodygraph/layout.ts';
 import { renderBodyGraph } from './bodygraph/render.ts';
-import { ECLIPSE_DEFS, renderEclipse } from './eclipse.ts';
+import { ECLIPSE_DEFS, LANDSCAPE_RING, renderEclipse } from './eclipse.ts';
 import type { BodyName, Transit } from './ephemeris/transit.ts';
 import { hexagramLines } from './hexagram.ts';
 import { moonPhase } from './moon.ts';
@@ -52,7 +52,7 @@ export function describe(transit: Transit) {
   };
 }
 
-type Described = ReturnType<typeof describe>['main'][number];
+export type Described = ReturnType<typeof describe>['main'][number];
 
 export function weekday(date: string): string {
   return `星期${'日一二三四五六'[new Date(`${date}T00:00:00Z`).getUTCDay()]}`;
@@ -66,7 +66,7 @@ export function clauses(theme: string): string[] {
 }
 
 /** 閘門對應的六爻，當日啟動的爻最亮。 */
-function hexagram(right: number, y: number, width: number, gate: number, activeLine: number): string {
+export function hexagram(right: number, y: number, width: number, gate: number, activeLine: number): string {
   const [height, gap] = [width / 12, width / 7];
   const half = width * 0.42;
   return hexagramLines(gate)
@@ -80,6 +80,30 @@ function hexagram(right: number, y: number, width: number, gate: number, activeL
     .join('');
 }
 
+interface CardDocument {
+  date: string;
+  main: Described[];
+  width: number;
+  height: number;
+  /** 圖檔本身的顯示寬度，預設與座標相同。 */
+  displayWidth?: number;
+  radius: number;
+  body: string[];
+}
+
+/** 橫式與直式共用的 SVG 外框。 */
+export function cardDocument({ date, main, width, height, displayWidth = width, radius, body }: CardDocument): string {
+  const title = `${date} 人類圖流日：${main.map((b) => `${b.label} ${b.position} ${b.name}`).join('、')}`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${displayWidth}" height="${Math.round((height * displayWidth) / width)}" role="img" aria-label="${escapeXml(title)}">
+<title>${escapeXml(title)}</title>
+<defs>${ECLIPSE_DEFS}</defs>
+<rect width="${width}" height="${height}" rx="${radius}" fill="${COLOR.night}"/>
+${body.join('\n')}
+</svg>
+`;
+}
+
+/** 電腦用的橫式卡片。 */
 export function renderCard(date: string, transit: Transit): string {
   const { main, bodies, channels } = describe(transit);
   const [sun, earth, moon] = main as [Described, Described, Described];
@@ -88,7 +112,7 @@ export function renderCard(date: string, transit: Transit): string {
   const display = (x: number, y: number, s: string, size: number, spacing: number) =>
     out.push(text(x, y, s, { size, weight: 200, spacing }));
 
-  out.push(`<g transform="translate(${DISC_X} ${DISC_Y})">${renderEclipse(bodies)}</g>`);
+  out.push(`<g transform="translate(${DISC_X} ${DISC_Y})">${renderEclipse(bodies, LANDSCAPE_RING)}</g>`);
   const figureX = DISC_X - (SIZE.width / 2) * FIGURE_SCALE;
   const figureY = DISC_Y - (SIZE.height / 2) * FIGURE_SCALE;
   out.push(`<g transform="translate(${figureX} ${figureY}) scale(${FIGURE_SCALE})">${renderBodyGraph(transit)}</g>`);
@@ -130,12 +154,5 @@ export function renderCard(date: string, transit: Transit): string {
     if (channels.length === 2) clauses(c.theme).forEach((line, n) => out.push(text(x, y + 31 + n * 25, line, { size: 17, spacing: 0.6 })));
   });
 
-  const title = `${date} 人類圖流日：${main.map((b) => `${b.label} ${b.position} ${b.name}`).join('、')}`;
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${WIDTH} ${HEIGHT}" width="${WIDTH}" height="${HEIGHT}" role="img" aria-label="${escapeXml(title)}">
-<title>${escapeXml(title)}</title>
-<defs>${ECLIPSE_DEFS}</defs>
-<rect width="${WIDTH}" height="${HEIGHT}" rx="10" fill="${COLOR.night}"/>
-${out.join('\n')}
-</svg>
-`;
+  return cardDocument({ date, main, width: WIDTH, height: HEIGHT, radius: 10, body: out });
 }

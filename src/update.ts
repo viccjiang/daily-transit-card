@@ -1,33 +1,50 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { describe, renderCard, weekday } from './card.ts';
 import { datesBetween, FIRST_DAY, momentOf, today } from './dates.ts';
-import { calculateTransit } from './ephemeris/transit.ts';
+import { calculateTransit, type Transit } from './ephemeris/transit.ts';
+import { renderPortraitCard } from './portrait.ts';
 
 const root = new URL('../', import.meta.url);
-const cardPath = (date: string) => `cards/${date.slice(0, 4)}/${date.slice(5)}.svg`;
 
-function writeCard(date: string, svg: string) {
-  const file = new URL(cardPath(date), root);
+/** 每天兩張：電腦看橫式，手機與平板看直式。 */
+const LAYOUTS = [
+  { suffix: '', render: renderCard },
+  { suffix: '-portrait', render: renderPortraitCard },
+];
+const cardPath = (date: string, suffix = '') => `cards/${date.slice(0, 4)}/${date.slice(5)}${suffix}.svg`;
+
+function writeCard(path: string, date: string, transit: Transit, render: typeof renderCard) {
+  const file = new URL(path, root);
   mkdirSync(new URL('./', file), { recursive: true });
-  writeFileSync(file, svg);
+  writeFileSync(file, render(date, transit));
 }
 
 const date = today();
 const transit = calculateTransit(momentOf(date));
-const card = renderCard(date, transit);
-writeCard(date, card);
-writeFileSync(new URL('cards/latest.svg', root), card);
+for (const { suffix, render } of LAYOUTS) {
+  writeCard(cardPath(date, suffix), date, transit, render);
+  writeCard(`cards/latest${suffix}.svg`, date, transit, render);
+}
 
 // 排程偶爾會漏跑，順便補齊缺的卡片。
 const past = datesBetween(FIRST_DAY, date).slice(0, -1);
 for (const d of past) {
-  if (!existsSync(new URL(cardPath(d), root))) writeCard(d, renderCard(d, calculateTransit(momentOf(d))));
+  const missing = LAYOUTS.filter(({ suffix }) => !existsSync(new URL(cardPath(d, suffix), root)));
+  if (!missing.length) continue;
+  const then = calculateTransit(momentOf(d));
+  for (const { suffix, render } of missing) writeCard(cardPath(d, suffix), d, then, render);
 }
 
 const { main, channels } = describe(transit);
 const recent = past.slice(-7).reverse();
 const block = [
-  `<img src="${cardPath(date)}" width="100%" alt="${date} 人類圖流日卡，重點同下方文字">`,
+  // 1012px 是 GitHub 由平板切換到電腦版面的寬度。
+  '<p align="center">',
+  '<picture>',
+  `<source media="(max-width: 1011px)" srcset="${cardPath(date, '-portrait')}">`,
+  `<img src="${cardPath(date)}" alt="${date} 人類圖流日卡，重點同下方文字">`,
+  '</picture>',
+  '</p>',
   '',
   `### ${date} ${weekday(date)}`,
   '',
