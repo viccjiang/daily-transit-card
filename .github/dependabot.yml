@@ -1,0 +1,27 @@
+version: 2
+
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    commit-message:
+      prefix: chore
+    groups:
+      # 開發工具合成一個 PR。astronomia 會影響計算結果，單獨開才看得出是誰造成的。
+      dev:
+        dependency-type: development
+    ignore:
+      # 主版本要跟著 workflow 使用的 Node.js 24，升級 Node.js 時再手動改。
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    commit-message:
+      prefix: chore
+    groups:
+      actions:
+        patterns: ['*']
