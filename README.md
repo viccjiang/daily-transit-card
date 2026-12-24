@@ -1,5 +1,12 @@
 # 人類圖流日卡
 
+繁體中文 | [English](README.en.md)
+
+[![人類圖流日卡](https://github.com/viccjiang/daily-transit-card/actions/workflows/daily-card.yml/badge.svg)](https://github.com/viccjiang/daily-transit-card/actions/workflows/daily-card.yml)
+[![程式碼授權：MIT](https://img.shields.io/badge/%E7%A8%8B%E5%BC%8F%E7%A2%BC%E6%8E%88%E6%AC%8A-MIT-333)](LICENSE)
+[![Node.js 24 以上](https://img.shields.io/badge/Node.js-24%2B-333?logo=nodedotjs&logoColor=white)](https://nodejs.org)
+[![TypeScript](https://img.shields.io/badge/TypeScript-333?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
+
 每天早上自動更新的人類圖流日。流日是當天天體落在 64 閘門的位置，所有人都一樣，不是個人圖。
 
 <!-- card:start -->
@@ -69,3 +76,11 @@ $env:CARD_DATE='2027-01-01'; npm run update; Remove-Item Env:CARD_DATE
 ## 致謝
 
 天文計算使用 [astronomia](https://github.com/commenthol/astronomia)（MIT）。
+
+## 授權
+
+- **程式碼**：以 [MIT](LICENSE) 授權釋出，可以自由使用、修改與商用，請保留授權聲明。
+- **說明文案與卡片圖**（`src/text.json`、`cards/`）：不包含在 MIT 內。歡迎個人非商業使用與嵌入，請註明出處；商業使用請先取得同意。
+- **人類圖的閘門、通道等名稱**：屬於人類圖系統的用語，不在授權範圍內。
+
+本專案為個人作品，與人類圖官方機構無關。

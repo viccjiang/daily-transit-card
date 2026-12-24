@@ -1,0 +1,73 @@
+# Human Design Daily Transit Card
+
+[繁體中文](README.md) | English
+
+[![Daily card](https://github.com/viccjiang/daily-transit-card/actions/workflows/daily-card.yml/badge.svg)](https://github.com/viccjiang/daily-transit-card/actions/workflows/daily-card.yml)
+[![Code license: MIT](https://img.shields.io/badge/code_license-MIT-333)](LICENSE)
+[![Node.js 24+](https://img.shields.io/badge/Node.js-24%2B-333?logo=nodedotjs&logoColor=white)](https://nodejs.org)
+[![TypeScript](https://img.shields.io/badge/TypeScript-333?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
+
+A Human Design transit card that updates itself every morning. A transit shows where the Sun, Moon, and planets fall among the 64 gates on a given day. It is the same for everyone and is not a personal chart.
+
+![Today's transit card](cards/latest.svg)
+
+The text on the cards is in Traditional Chinese. All cards are kept in [cards/](cards/).
+
+## Reading the card
+
+- The large title is the gate the Sun is in, which sets the theme of the day. `10.4` means gate 10, line 4. In the I Ching hexagram on the right, the brightest line is the line of the day, counted from the bottom.
+- The disc is a solar eclipse. The Sun is fixed at the top, and the other bodies are placed around the rim at their actual positions. Earth sits at the bottom, directly opposite the Sun. The marks on the rim divide the 64 gates.
+- Inside the disc is the body chart. Large, bright numbers are gates with a celestial body in them; small, dim numbers are the other gates. When both ends of a channel have one, the channel connects and the centers at both ends light up.
+- The icon next to the Moon shows the actual moon phase that day.
+- Positions are calculated for 20:00 Taiwan time (12:00 UTC). The Moon moves quickly, so it may be in another gate or line at other times of the day.
+
+## Using it elsewhere
+
+`cards/latest.svg` is always the latest card. You can embed it in your profile or another README (this works only while the repository is public):
+
+```markdown
+![Today's transit card](https://raw.githubusercontent.com/viccjiang/daily-transit-card/main/cards/latest.svg)
+```
+
+## How it works
+
+GitHub Actions runs at around 06:17 Taiwan time every day. It calculates the transit, draws the SVG cards, and updates the Chinese README. Everything is calculated within the run, with no external API calls. Scheduled runs can be delayed, and any missed days are filled in on the next run.
+
+| Path | Contents |
+| --- | --- |
+| `src/ephemeris/` | Longitudes of 13 celestial bodies, and their mapping to gates, lines, and channels |
+| `src/bodygraph/` | Body chart layout and drawing |
+| `src/eclipse.ts` | Eclipse disc and body labels |
+| `src/moon.ts` | Moon phase |
+| `src/card.ts` | Card layout: the full card, and the two panels used in the Chinese README |
+| `src/text.json` | Chinese text for the gates and channels |
+| `src/update.ts` | Generates the cards and updates the README |
+
+## Local development
+
+Requires Node.js 24 or later.
+
+```bash
+npm install
+npm run update
+npm test
+npm run typecheck
+```
+
+To preview another date in PowerShell, run the command below. It also rewrites the Chinese README, so run `npm run update` again afterwards to go back to today:
+
+```powershell
+$env:CARD_DATE='2027-01-01'; npm run update; Remove-Item Env:CARD_DATE
+```
+
+## Credits
+
+Astronomical calculations use [astronomia](https://github.com/commenthol/astronomia) (MIT).
+
+## License
+
+- **Code**: released under the [MIT License](LICENSE). You may use, modify, and sell it, as long as you keep the license notice.
+- **Descriptions and card images** (`src/text.json`, `cards/`): not covered by the MIT License. Personal, non-commercial use and embedding are welcome with credit. Please ask for permission before any commercial use.
+- **Names of Human Design gates and channels**: these are terms from the Human Design system and are not covered by this license.
+
+This is a personal project and is not affiliated with any official Human Design organization.
