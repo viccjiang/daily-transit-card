@@ -3,12 +3,7 @@
 每天早上自動更新的人類圖流日。流日是當天天體落在 64 閘門的位置，所有人都一樣，不是個人圖。
 
 <!-- card:start -->
-<p align="center">
-<picture>
-<source media="(min-width: 1012px)" srcset="cards/2026/12-24.svg">
-<img src="cards/2026/12-24-portrait.svg" alt="2026-12-24 人類圖流日卡，重點同下方文字">
-</picture>
-</p>
+<p align="center"><img src="cards/2026/12-24-disc.svg" width="410" align="top" alt="2026-12-24 日蝕圓盤與人體圖"><img src="cards/2026/12-24-text.svg" width="410" align="top" alt="2026-12-24 人類圖流日卡，重點同下方文字"></p>
 
 ### 2026-12-24 星期四
 
@@ -24,7 +19,7 @@
 
 ## 卡片怎麼看
 
-電腦顯示橫式卡片，手機和平板會自動換成字比較大的直式卡片，內容相同。
+卡片由圓盤和文字兩塊組成。電腦上左右並排，手機和平板放不下時會自動變成上下排列。
 
 - 大字是當天太陽所在的閘門，也是這一天的主調。`10.4` 是第 10 閘門第 4 爻，右側的易經卦象裡最亮的那一爻就是當天的爻，由下往上數。
 - 圓盤是一場日蝕。太陽固定在正上方發光，其他天體依實際位置排在圓周上，正下方是與太陽相對的地球。圓周的刻度是 64 閘門的分界。
@@ -34,7 +29,7 @@
 
 ## 放到其他地方
 
-`cards/latest.svg` 永遠是最新的橫式卡片，`cards/latest-portrait.svg` 是直式，可以嵌進個人首頁或其他 README（repo 公開時才讀得到）：
+`cards/latest.svg` 永遠是最新的卡片，兩塊合成一張，可以嵌進個人首頁或其他 README（repo 公開時才讀得到）：
 
 ```markdown
 ![今日流日卡](https://raw.githubusercontent.com/viccjiang/daily-transit-card/main/cards/latest.svg)
@@ -50,8 +45,7 @@ GitHub Actions 每天台灣時間 06:17 左右計算當天的流日，產生 SVG
 | `src/bodygraph/` | 人體圖版面與繪製 |
 | `src/eclipse.ts` | 日蝕圓盤與天體標籤 |
 | `src/moon.ts` | 月相 |
-| `src/card.ts` | 橫式卡片排版 |
-| `src/portrait.ts` | 直式卡片排版 |
+| `src/card.ts` | 卡片排版：完整的一張，以及 README 用的兩塊 |
 | `src/text.json` | 閘門與通道的中文文案 |
 | `src/update.ts` | 產生卡片並更新 README |
 

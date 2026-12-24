@@ -1,0 +1,200 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 811" width="410" height="489" role="img" aria-label="2026-12-23 人類圖流日：太陽 10.4 自我行為、地球 15.4 極端、月亮 12.2 謹慎">
+<title>2026-12-23 人類圖流日：太陽 10.4 自我行為、地球 15.4 極端、月亮 12.2 謹慎</title>
+<defs>
+<radialGradient id="corona" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="520">
+<stop offset="0.515" stop-color="#F3E9D6" stop-opacity=".62"/>
+<stop offset="0.546" stop-color="#E9DCC5" stop-opacity=".27"/>
+<stop offset="0.631" stop-color="#D9CBB4" stop-opacity=".1"/>
+<stop offset="0.785" stop-color="#C9BCA8" stop-opacity=".03"/>
+<stop offset="1" stop-color="#C9BCA8" stop-opacity="0"/></radialGradient>
+<linearGradient id="fall" gradientUnits="userSpaceOnUse" x1="0" y1="-328" x2="0" y2="328">
+<stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#fff" stop-opacity=".34"/><stop offset="1" stop-color="#fff" stop-opacity=".1"/></linearGradient>
+<mask id="dusk" maskUnits="userSpaceOnUse" x="-520" y="-520" width="1040" height="1040"><rect x="-520" y="-520" width="1040" height="1040" fill="url(#fall)"/></mask>
+<radialGradient id="flare"><stop offset="0" stop-color="#FFFDF6"/><stop offset=".08" stop-color="#FFF8E8" stop-opacity=".85"/><stop offset=".3" stop-color="#F3E6CC" stop-opacity=".22"/><stop offset="1" stop-color="#F3E6CC" stop-opacity="0"/></radialGradient>
+<linearGradient id="limb" gradientUnits="userSpaceOnUse" x1="0" y1="-268" x2="0" y2="268">
+<stop offset="0" stop-color="#FFFBF0"/><stop offset=".5" stop-color="#EFE9DD" stop-opacity=".45"/><stop offset="1" stop-color="#EFE9DD" stop-opacity=".22"/></linearGradient>
+<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 .93  0 0 0 0 .9  0 0 0 0 .85  0 0 0 -.9 .52"/></filter></defs>
+<rect width="680" height="811" rx="0" fill="#0A0A0C"/>
+<g transform="translate(340 405.5)"><linearGradient id="sides" gradientUnits="userSpaceOnUse" x1="-340" x2="340" y1="0" y2="0">
+<stop offset="0" stop-color="#000"/><stop offset=".13" stop-color="#fff"/><stop offset=".87" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>
+<mask id="edges" maskUnits="userSpaceOnUse" x="-340" y="-520" width="680" height="1040"><rect x="-340" y="-520" width="680" height="1040" fill="url(#sides)"/></mask>
+<g mask="url(#edges)"><g mask="url(#dusk)"><circle r="520" fill="url(#corona)"/></g></g>
+<circle cx="0" cy="-268" r="120" fill="url(#flare)"/>
+<circle r="268" fill="#060607" stroke="url(#limb)" stroke-width="1.4"/>
+<circle r="273" fill="none" stroke="#EFE9DD" stroke-opacity=".4" stroke-width="5" pathLength="6400" stroke-dasharray="3 97" stroke-dashoffset="1.5" transform="rotate(239.661)"/>
+<circle cx="0" cy="-268" r="4.5" fill="#FFFDF6"/>
+<text x="0" y="-308" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="13" font-weight="400" fill="#A9A49B" text-anchor="middle">太陽</text><text x="0" y="-290" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="17" font-weight="300" fill="#EFE9DD" text-anchor="middle">10.4</text>
+<path d="M0.0 268.0L4.0 283.0" stroke="#A9A49B" stroke-width=".75"/><circle cx="0.0" cy="268.0" r="2.4" fill="#EFE9DD"/><text x="4.3" y="302.3" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="13" font-weight="400" fill="#A9A49B" text-anchor="middle">地球</text><text x="4.3" y="320.3" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="17" font-weight="300" fill="#EFE9DD" text-anchor="middle">15.4</text>
+<path d="M-37.4 265.4L-43.4 279.7" stroke="#A9A49B" stroke-width=".75"/><circle cx="-37.4" cy="265.4" r="2.4" fill="#EFE9DD"/><text x="-47.3" y="301.9" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="13" font-weight="400" fill="#A9A49B" text-anchor="middle">月亮</text><text x="-47.3" y="319.9" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="17" font-weight="300" fill="#EFE9DD" text-anchor="middle">12.2</text>
+<path d="M-205.3 -172.2L-216.8 -181.9" stroke="#A9A49B" stroke-width=".75"/><circle cx="-205.3" cy="-172.2" r="2.4" fill="#EFE9DD"/><text x="-242.9" y="-206.7" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="13" font-weight="400" fill="#A9A49B" text-anchor="middle">北交點</text><text x="-242.9" y="-188.7" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="17" font-weight="300" fill="#EFE9DD" text-anchor="middle">49.3</text>
+<path d="M205.3 172.2L210.4 189.3" stroke="#A9A49B" stroke-width=".75"/><circle cx="205.3" cy="172.2" r="2.4" fill="#EFE9DD"/><text x="235.6" y="209" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="13" font-weight="400" fill="#A9A49B" text-anchor="middle">南交點</text><text x="235.6" y="227" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="17" font-weight="300" fill="#EFE9DD" text-anchor="middle">4.3</text>
+<path d="M24.4 -266.9L46.3 -279.2" stroke="#A9A49B" stroke-width=".75"/><circle cx="24.4" cy="-266.9" r="2.4" fill="#EFE9DD"/><text x="50.5" y="-307.7" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="13" font-weight="400" fill="#A9A49B" text-anchor="middle">水星</text><text x="50.5" y="-289.7" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="17" font-weight="300" fill="#EFE9DD" text-anchor="middle">11.5</text>
+<path d="M194.0 -184.9L204.8 -195.3" stroke="#A9A49B" stroke-width=".75"/><circle cx="194.0" cy="-184.9" r="2.4" fill="#EFE9DD"/><text x="229.4" y="-221.7" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="13" font-weight="400" fill="#A9A49B" text-anchor="middle">金星</text><text x="229.4" y="-203.7" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="17" font-weight="300" fill="#EFE9DD" text-anchor="middle">1.3</text>
+<path d="M246.4 105.3L260.2 111.2" stroke="#A9A49B" stroke-width=".75"/><circle cx="246.4" cy="105.3" r="2.4" fill="#EFE9DD"/><text x="290.4" y="121.1" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="13" font-weight="400" fill="#A9A49B" text-anchor="middle">火星</text><text x="290.4" y="139.1" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="17" font-weight="300" fill="#EFE9DD" text-anchor="middle">40.3</text>
+<path d="M220.0 153.0L237.8 153.4" stroke="#A9A49B" stroke-width=".75"/><circle cx="220.0" cy="153.0" r="2.4" fill="#EFE9DD"/><text x="266.3" y="168.7" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="13" font-weight="400" fill="#A9A49B" text-anchor="middle">木星</text><text x="266.3" y="186.7" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="17" font-weight="300" fill="#EFE9DD" text-anchor="middle">29.3</text>
+<path d="M-266.3 29.9L-280.9 34.6" stroke="#A9A49B" stroke-width=".75"/><circle cx="-266.3" cy="29.9" r="2.4" fill="#EFE9DD"/><text x="-309.9" y="35.1" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="13" font-weight="400" fill="#A9A49B" text-anchor="middle">土星</text><text x="-309.9" y="53.1" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="17" font-weight="300" fill="#EFE9DD" text-anchor="middle">17.5</text>
+<path d="M-130.3 234.2L-137.5 247.3" stroke="#A9A49B" stroke-width=".75"/><circle cx="-130.3" cy="234.2" r="2.4" fill="#EFE9DD"/><text x="-152.9" y="272" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="13" font-weight="400" fill="#A9A49B" text-anchor="middle">天王星</text><text x="-152.9" y="290" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="17" font-weight="300" fill="#EFE9DD" text-anchor="middle">20.3</text>
+<path d="M-268.0 -0.1L-283.0 -3.0" stroke="#A9A49B" stroke-width=".75"/><circle cx="-268.0" cy="-0.1" r="2.4" fill="#EFE9DD"/><text x="-310.2" y="-6.3" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="13" font-weight="400" fill="#A9A49B" text-anchor="middle">海王星</text><text x="-310.2" y="11.7" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="17" font-weight="300" fill="#EFE9DD" text-anchor="middle">25.4</text>
+<path d="M-143.8 -226.2L-151.8 -238.8" stroke="#A9A49B" stroke-width=".75"/><circle cx="-143.8" cy="-226.2" r="2.4" fill="#EFE9DD"/><text x="-169.2" y="-269.1" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="13" font-weight="400" fill="#A9A49B" text-anchor="middle">冥王星</text><text x="-169.2" y="-251.1" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="17" font-weight="300" fill="#EFE9DD" text-anchor="middle">41.3</text></g>
+<g transform="translate(200 153) scale(0.5)"><path d="M280 0C352 0 400 52 400 130C400 204 374 256 338 284C334 304 338 322 352 336C388 368 470 374 512 424C552 474 560 560 560 660L560 860C560 950 480 1002 400 1010L160 1010C80 1002 0 950 0 860L0 660C0 560 8 474 48 424C90 374 172 368 208 336C222 322 226 304 222 284C186 256 160 204 160 130C160 52 208 0 280 0Z" fill="#111114"/>
+<path d="M280 508C280 497.7 280 487.3 280 477" fill="none" stroke="#2A2927" stroke-width="7" stroke-linecap="round"/>
+<path d="M280 446C280 456.3 280 466.7 280 477" fill="none" stroke="#2A2927" stroke-width="7" stroke-linecap="round"/>
+<path d="M280 632C280 648.3 280 664.7 280 681" fill="none" stroke="#2A2927" stroke-width="7" stroke-linecap="round"/>
+<path d="M280 730C280 713.7 280 697.3 280 681" fill="none" stroke="#2A2927" stroke-width="7" stroke-linecap="round"/>
+<path d="M280 828C280 839.7 280 851.3 280 863" fill="none" stroke="#2A2927" stroke-width="7" stroke-linecap="round"/>
+<path d="M280 898C280 886.3 280 874.7 280 863" fill="none" stroke="#2A2927" stroke-width="7" stroke-linecap="round"/>
+<path d="M314 170C314 158.5 314 147 314 135.5" fill="none" stroke="#2A2927" stroke-width="7" stroke-linecap="round"/>
+<path d="M314 101C314 112.5 314 124 314 135.5" fill="none" stroke="#2A2927" stroke-width="7" stroke-linecap="round"/>
+<path d="M246 730C246 707.3 246 684.7 246 662" fill="none" stroke="#2A2927" stroke-width="7" stroke-linecap="round"/>
+<path d="M246 594C246 616.7 246 639.3 246 662" fill="none" stroke="#2A2927" stroke-width="7" stroke-linecap="round"/>
+<path d="M438 780C419.8 780 401.7 780 383.5 780" fill="none" stroke="#2A2927" stroke-width="7" stroke-linecap="round"/>
+<path d="M329 780C347.2 780 365.3 780 383.5 780" fill="none" stroke="#2A2927" stroke-width="7" stroke-linecap="round"/>
+<path d="M246 546C246 529.3 246 512.7 246 496" fill="none" stroke="#2A2927" stroke-width="7" stroke-linecap="round"/>
+<path d="M246 446C246 462.7 246 479.3 246 496" fill="none" stroke="#2A2927" stroke-width="7" stroke-linecap="round"/>
+<path d="M314 828C314 839.7 314 851.3 314 863" fill="none" stroke="#2A2927" stroke-width="7" stroke-linecap="round"/>
+<path d="M314 898C314 886.3 314 874.7 314 863" fill="none" stroke="#2A2927" stroke-width="7" stroke-linecap="round"/>
+<path d="M314 203C314 224.5 314 246 314 267.5" fill="none" stroke="#2A2927" stroke-width="7" stroke-linecap="round"/>
+<path d="M314 332C314 310.5 314 289 314 267.5" fill="none" stroke="#2A2927" stroke-width="7" stroke-linecap="round"/>
+<path d="M329 388C382 388 426.3 421 457.3 481.1" fill="none" stroke="#2A2927" stroke-width="7" stroke-linecap="round"/>
+<path d="M506 737C506 628.5 488.3 541.3 457.3 481.1" fill="none" stroke="#2A2927" stroke-width="7" stroke-linecap="round"/>
+<path d="M314 546C314 529.3 314 512.7 314 496" fill="none" stroke="#2A2927" stroke-width="7" stroke-linecap="round"/>
+<path d="M314 446C314 462.7 314 479.3 314 496" fill="none" stroke="#2A2927" stroke-width="7" stroke-linecap="round"/>
+<path d="M231 372C160.5 372 109.8 404 76.6 463.3" fill="none" stroke="#2A2927" stroke-width="7" stroke-linecap="round"/>
+<path d="M28 718C28 609 43.5 522.5 76.6 463.3" fill="none" stroke="#2A2927" stroke-width="7" stroke-linecap="round"/>
+<path d="M246 203C246 224.5 246 246 246 267.5" fill="none" stroke="#2A2927" stroke-width="7" stroke-linecap="round"/>
+<path d="M246 332C246 310.5 246 289 246 267.5" fill="none" stroke="#2A2927" stroke-width="7" stroke-linecap="round"/>
+<path d="M28 842C28 891 46 926 80.4 948.8" fill="none" stroke="#2A2927" stroke-width="7" stroke-linecap="round"/>
+<path d="M231 982C165.5 982 114.8 971.5 80.4 948.8" fill="none" stroke="#2A2927" stroke-width="7" stroke-linecap="round"/>
+<path d="M329 926C369.5 926 403 914.5 426.4 893.3" fill="none" stroke="#2A2927" stroke-width="7" stroke-linecap="round"/>
+<path d="M463 802C463 841 449.8 872 426.4 893.3" fill="none" stroke="#2A2927" stroke-width="7" stroke-linecap="round"/>
+<path d="M423 614C423 557 416 507.5 400.8 472.3" fill="none" stroke="#2A2927" stroke-width="7" stroke-linecap="round"/>
+<path d="M329 416C362 416 385.5 437 400.8 472.3" fill="none" stroke="#2A2927" stroke-width="7" stroke-linecap="round"/>
+<path d="M280 332C280 317.7 280 303.3 280 289" fill="none" stroke="#2A2927" stroke-width="7" stroke-linecap="round"/>
+<path d="M280 246C280 260.3 280 274.7 280 289" fill="none" stroke="#2A2927" stroke-width="7" stroke-linecap="round"/>
+<path d="M280 170C280 158.5 280 147 280 135.5" fill="none" stroke="#2A2927" stroke-width="7" stroke-linecap="round"/>
+<path d="M280 101C280 112.5 280 124 280 135.5" fill="none" stroke="#2A2927" stroke-width="7" stroke-linecap="round"/>
+<path d="M344 570C364 570 378.3 576.5 387.5 588.5" fill="none" stroke="#2A2927" stroke-width="7" stroke-linecap="round"/>
+<path d="M401 640C401 618 396.8 600.5 387.5 588.5" fill="none" stroke="#2A2927" stroke-width="7" stroke-linecap="round"/>
+<path d="M383 666C326.5 675 255 678.5 197.6 689.5" fill="none" stroke="#2A2927" stroke-width="7" stroke-linecap="round"/>
+<path d="M97 758C97 719 140.3 700.5 197.6 689.5" fill="none" stroke="#2A2927" stroke-width="7" stroke-linecap="round"/>
+<path d="M231 780C212.8 780 194.7 780 176.5 780" fill="none" stroke="#2A2927" stroke-width="7" stroke-linecap="round"/>
+<path d="M122 780C140.2 780 158.3 780 176.5 780" fill="none" stroke="#2A2927" stroke-width="7" stroke-linecap="round"/>
+<path d="M54 823C54 866.5 70.5 899.3 100.9 921.1" fill="none" stroke="#2A2927" stroke-width="7" stroke-linecap="round"/>
+<path d="M231 954C175.5 954 131.3 943 100.9 921.1" fill="none" stroke="#2A2927" stroke-width="7" stroke-linecap="round"/>
+<path d="M314 730C314 707.3 314 684.7 314 662" fill="none" stroke="#2A2927" stroke-width="7" stroke-linecap="round"/>
+<path d="M314 594C314 616.7 314 639.3 314 662" fill="none" stroke="#2A2927" stroke-width="7" stroke-linecap="round"/>
+<path d="M532 842C532 891 514 926 479.6 948.8" fill="none" stroke="#2A2927" stroke-width="7" stroke-linecap="round"/>
+<path d="M329 982C394.5 982 445.3 971.5 479.6 948.8" fill="none" stroke="#2A2927" stroke-width="7" stroke-linecap="round"/>
+<path d="M97 802C97 841 110.3 872 133.6 893.3" fill="none" stroke="#2A2927" stroke-width="7" stroke-linecap="round"/>
+<path d="M231 926C190.5 926 157 914.5 133.6 893.3" fill="none" stroke="#2A2927" stroke-width="7" stroke-linecap="round"/>
+<path d="M329 360C399.5 360 450.3 395 483.4 457.3" fill="none" stroke="#2A2927" stroke-width="7" stroke-linecap="round"/>
+<path d="M532 718C532 609 516.5 519.5 483.4 457.3" fill="none" stroke="#2A2927" stroke-width="7" stroke-linecap="round"/>
+<path d="M463 758C463 742.7 463 727.3 463 712" fill="none" stroke="#2A2927" stroke-width="7" stroke-linecap="round"/>
+<path d="M463 666C463 681.3 463 696.7 463 712" fill="none" stroke="#2A2927" stroke-width="7" stroke-linecap="round"/>
+<path d="M329 954C384.5 954 428.8 943 459.1 921.1" fill="none" stroke="#2A2927" stroke-width="7" stroke-linecap="round"/>
+<path d="M506 823C506 866.5 489.5 899.3 459.1 921.1" fill="none" stroke="#2A2927" stroke-width="7" stroke-linecap="round"/>
+<path d="M246 828C246 839.7 246 851.3 246 863" fill="none" stroke="#2A2927" stroke-width="7" stroke-linecap="round"/>
+<path d="M246 898C246 886.3 246 874.7 246 863" fill="none" stroke="#2A2927" stroke-width="7" stroke-linecap="round"/>
+<path d="M246 170C246 158.5 246 147 246 135.5" fill="none" stroke="#2A2927" stroke-width="7" stroke-linecap="round"/>
+<path d="M246 101C246 112.5 246 124 246 135.5" fill="none" stroke="#2A2927" stroke-width="7" stroke-linecap="round"/>
+<path d="M231 406C163 406 109.3 453 79.7 544" fill="none" stroke="#2A2927" stroke-width="7" stroke-linecap="round"/>
+<path d="M79.7 544C74.5 560 70 577.3 66.3 596" fill="none" stroke="#2A2927" stroke-width="7" stroke-linecap="round"/>
+<path d="M66.3 596C64.5 605 62.9 614.4 61.5 624" fill="none" stroke="#2A2927" stroke-width="7" stroke-linecap="round"/>
+<path d="M61.5 624C59.1 640.4 57.3 657.8 56 676" fill="none" stroke="#2A2927" stroke-width="7" stroke-linecap="round"/>
+<path d="M56 676C54.7 695.3 54 715.7 54 737" fill="none" stroke="#2A2927" stroke-width="7" stroke-linecap="round"/>
+<path d="M216 570C176.7 570 137.4 570 98.1 570" fill="none" stroke="#2A2927" stroke-width="7" stroke-linecap="round"/>
+<path d="M231 752C168 752 166 650 84.3 650" fill="none" stroke="#2A2927" stroke-width="7" stroke-linecap="round"/>
+<path d="M98.1 570C82.5 570 75.2 559.6 79.7 544" fill="none" stroke="#2A2927" stroke-width="7" stroke-linecap="round"/>
+<path d="M98.1 570C82.5 570 69.8 580.4 66.3 596" fill="none" stroke="#2A2927" stroke-width="7" stroke-linecap="round"/>
+<path d="M84.3 650C68.7 650 59.6 639.6 61.5 624" fill="none" stroke="#2A2927" stroke-width="7" stroke-linecap="round"/>
+<path d="M84.3 650C68.7 650 57.4 660.4 56 676" fill="none" stroke="#2A2927" stroke-width="7" stroke-linecap="round"/>
+<path d="M280 508C280 497.7 280 487.3 280 477" fill="none" stroke="#EFE9DD" stroke-width="7" stroke-linecap="round"/>
+<path d="M314 170C314 158.5 314 147 314 135.5" fill="none" stroke="#EFE9DD" stroke-width="7" stroke-linecap="round"/>
+<path d="M246 594C246 616.7 246 639.3 246 662" fill="none" stroke="#EFE9DD" stroke-width="7" stroke-linecap="round"/>
+<path d="M314 203C314 224.5 314 246 314 267.5" fill="none" stroke="#EFE9DD" stroke-width="7" stroke-linecap="round"/>
+<path d="M329 388C382 388 426.3 421 457.3 481.1" fill="none" stroke="#EFE9DD" stroke-width="7" stroke-linecap="round"/>
+<path d="M246 203C246 224.5 246 246 246 267.5" fill="none" stroke="#EFE9DD" stroke-width="7" stroke-linecap="round"/>
+<path d="M463 802C463 841 449.8 872 426.4 893.3" fill="none" stroke="#EFE9DD" stroke-width="7" stroke-linecap="round"/>
+<path d="M344 570C364 570 378.3 576.5 387.5 588.5" fill="none" stroke="#EFE9DD" stroke-width="7" stroke-linecap="round"/>
+<path d="M314 730C314 707.3 314 684.7 314 662" fill="none" stroke="#EFE9DD" stroke-width="7" stroke-linecap="round"/>
+<path d="M329 982C394.5 982 445.3 971.5 479.6 948.8" fill="none" stroke="#EFE9DD" stroke-width="7" stroke-linecap="round"/>
+<path d="M463 666C463 681.3 463 696.7 463 712" fill="none" stroke="#EFE9DD" stroke-width="7" stroke-linecap="round"/>
+<path d="M231 406C163 406 109.3 453 79.7 544" fill="none" stroke="#EFE9DD" stroke-width="7" stroke-linecap="round"/>
+<path d="M216 570C176.7 570 137.4 570 98.1 570" fill="none" stroke="#EFE9DD" stroke-width="7" stroke-linecap="round"/>
+<path d="M98.1 570C82.5 570 75.2 559.6 79.7 544" fill="none" stroke="#EFE9DD" stroke-width="7" stroke-linecap="round"/>
+<path d="M271.5 29.1Q280 18 288.5 29.1L349.5 108.9Q358 120 344.0 120.0L216.0 120.0Q202 120 210.5 108.9Z" fill="#060607" stroke="#55524E" stroke-width="2"/>
+<path d="M199.7 161.7Q192 150 206.0 150.0L354.0 150.0Q368 150 360.3 161.7L287.7 272.3Q280 284 272.3 272.3Z" fill="#060607" stroke="#55524E" stroke-width="2"/>
+<path d="M214.0 328.0Q214 314 228.0 314.0L332.0 314.0Q346 314 346.0 328.0L346.0 450.0Q346 464 332.0 464.0L228.0 464.0Q214 464 214.0 450.0Z" fill="#CFC8BB" stroke="#CFC8BB" stroke-width="2"/>
+<path d="M270.1 493.9Q280 484 289.9 493.9L356.1 560.1Q366 570 356.1 579.9L289.9 646.1Q280 656 270.1 646.1L203.9 579.9Q194 570 203.9 560.1Z" fill="#CFC8BB" stroke="#CFC8BB" stroke-width="2"/>
+<path d="M415.3 591.7Q423 580 430.7 591.7L482.3 670.3Q490 682 476.0 682.0L370.0 682.0Q356 682 363.7 670.3Z" fill="#060607" stroke="#55524E" stroke-width="2"/>
+<path d="M10.0 698.0Q10 684 21.8 691.5L148.2 772.5Q160 780 148.2 787.5L21.8 868.5Q10 876 10.0 862.0Z" fill="#060607" stroke="#55524E" stroke-width="2"/>
+<path d="M550.0 698.0Q550 684 538.2 691.5L411.8 772.5Q400 780 411.8 787.5L538.2 868.5Q550 876 550.0 862.0Z" fill="#060607" stroke="#55524E" stroke-width="2"/>
+<path d="M214.0 728.0Q214 714 228.0 714.0L332.0 714.0Q346 714 346.0 728.0L346.0 830.0Q346 844 332.0 844.0L228.0 844.0Q214 844 214.0 830.0Z" fill="#060607" stroke="#55524E" stroke-width="2"/>
+<path d="M214.0 894.0Q214 880 228.0 880.0L332.0 880.0Q346 880 346.0 894.0L346.0 986.0Q346 1000 332.0 1000.0L228.0 1000.0Q214 1000 214.0 986.0Z" fill="#060607" stroke="#55524E" stroke-width="2"/>
+<text x="280" y="520.7" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="25" font-weight="500" fill="#060607" text-anchor="middle">1</text>
+<text x="280" y="635.1" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="19" font-weight="400" fill="#625C52" text-anchor="middle">2</text>
+<text x="280" y="834.8" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="19" font-weight="400" fill="#8F8A81" text-anchor="middle">3</text>
+<text x="314" y="179" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="25" font-weight="500" fill="#EFE9DD" text-anchor="middle">4</text>
+<text x="246" y="736.8" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="19" font-weight="400" fill="#8F8A81" text-anchor="middle">5</text>
+<text x="438" y="786.8" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="19" font-weight="400" fill="#8F8A81" text-anchor="middle">6</text>
+<text x="246" y="552.8" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="19" font-weight="400" fill="#625C52" text-anchor="middle">7</text>
+<text x="280" y="452.8" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="19" font-weight="400" fill="#625C52" text-anchor="middle">8</text>
+<text x="314" y="834.8" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="19" font-weight="400" fill="#8F8A81" text-anchor="middle">9</text>
+<text x="221.8" y="579" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="25" font-weight="500" fill="#060607" text-anchor="middle">10</text>
+<text x="309.9" y="211" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="25" font-weight="500" fill="#EFE9DD" text-anchor="middle">11</text>
+<text x="329" y="397" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="25" font-weight="500" fill="#060607" text-anchor="middle">12</text>
+<text x="314" y="552.8" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="19" font-weight="400" fill="#625C52" text-anchor="middle">13</text>
+<text x="280" y="736.8" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="19" font-weight="400" fill="#8F8A81" text-anchor="middle">14</text>
+<text x="246" y="603" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="25" font-weight="500" fill="#060607" text-anchor="middle">15</text>
+<text x="231" y="378.8" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="19" font-weight="400" fill="#625C52" text-anchor="middle">16</text>
+<text x="250.1" y="211" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="25" font-weight="500" fill="#EFE9DD" text-anchor="middle">17</text>
+<text x="28" y="848.8" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="19" font-weight="400" fill="#8F8A81" text-anchor="middle">18</text>
+<text x="329" y="932.8" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="19" font-weight="400" fill="#8F8A81" text-anchor="middle">19</text>
+<text x="231" y="415" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="25" font-weight="500" fill="#060607" text-anchor="middle">20</text>
+<text x="423" y="623.2" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="19" font-weight="400" fill="#8F8A81" text-anchor="middle">21</text>
+<text x="506" y="743.8" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="19" font-weight="400" fill="#8F8A81" text-anchor="middle">22</text>
+<text x="280" y="338.8" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="19" font-weight="400" fill="#625C52" text-anchor="middle">23</text>
+<text x="280" y="176.8" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="19" font-weight="400" fill="#8F8A81" text-anchor="middle">24</text>
+<text x="338.2" y="579" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="25" font-weight="500" fill="#060607" text-anchor="middle">25</text>
+<text x="393.4" y="668.2" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="19" font-weight="400" fill="#8F8A81" text-anchor="middle">26</text>
+<text x="231" y="786.8" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="19" font-weight="400" fill="#8F8A81" text-anchor="middle">27</text>
+<text x="54" y="829.8" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="19" font-weight="400" fill="#8F8A81" text-anchor="middle">28</text>
+<text x="314" y="739" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="25" font-weight="500" fill="#EFE9DD" text-anchor="middle">29</text>
+<text x="532" y="848.8" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="19" font-weight="400" fill="#8F8A81" text-anchor="middle">30</text>
+<text x="246" y="452.8" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="19" font-weight="400" fill="#625C52" text-anchor="middle">31</text>
+<text x="93.7" y="806.9" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="19" font-weight="400" fill="#8F8A81" text-anchor="middle">32</text>
+<text x="314" y="452.8" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="19" font-weight="400" fill="#625C52" text-anchor="middle">33</text>
+<text x="231" y="758.8" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="19" font-weight="400" fill="#8F8A81" text-anchor="middle">34</text>
+<text x="329" y="366.8" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="19" font-weight="400" fill="#625C52" text-anchor="middle">35</text>
+<text x="532" y="724.8" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="19" font-weight="400" fill="#8F8A81" text-anchor="middle">36</text>
+<text x="466.3" y="766.8" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="19" font-weight="400" fill="#8F8A81" text-anchor="middle">37</text>
+<text x="231" y="960.8" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="19" font-weight="400" fill="#8F8A81" text-anchor="middle">38</text>
+<text x="329" y="960.8" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="19" font-weight="400" fill="#8F8A81" text-anchor="middle">39</text>
+<text x="452.6" y="670.3" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="25" font-weight="500" fill="#EFE9DD" text-anchor="middle">40</text>
+<text x="329" y="991" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="25" font-weight="500" fill="#EFE9DD" text-anchor="middle">41</text>
+<text x="246" y="834.8" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="19" font-weight="400" fill="#8F8A81" text-anchor="middle">42</text>
+<text x="280" y="252.8" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="19" font-weight="400" fill="#8F8A81" text-anchor="middle">43</text>
+<text x="93.7" y="766.8" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="19" font-weight="400" fill="#8F8A81" text-anchor="middle">44</text>
+<text x="329" y="422.8" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="19" font-weight="400" fill="#625C52" text-anchor="middle">45</text>
+<text x="314" y="600.8" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="19" font-weight="400" fill="#625C52" text-anchor="middle">46</text>
+<text x="246" y="176.8" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="19" font-weight="400" fill="#8F8A81" text-anchor="middle">47</text>
+<text x="28" y="724.8" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="19" font-weight="400" fill="#8F8A81" text-anchor="middle">48</text>
+<text x="466.3" y="809" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="25" font-weight="500" fill="#EFE9DD" text-anchor="middle">49</text>
+<text x="122" y="786.8" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="19" font-weight="400" fill="#8F8A81" text-anchor="middle">50</text>
+<text x="406.3" y="648.8" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="19" font-weight="400" fill="#8F8A81" text-anchor="middle">51</text>
+<text x="314" y="904.8" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="19" font-weight="400" fill="#8F8A81" text-anchor="middle">52</text>
+<text x="246" y="904.8" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="19" font-weight="400" fill="#8F8A81" text-anchor="middle">53</text>
+<text x="231" y="932.8" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="19" font-weight="400" fill="#8F8A81" text-anchor="middle">54</text>
+<text x="506" y="829.8" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="19" font-weight="400" fill="#8F8A81" text-anchor="middle">55</text>
+<text x="314" y="338.8" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="19" font-weight="400" fill="#625C52" text-anchor="middle">56</text>
+<text x="54" y="743.8" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="19" font-weight="400" fill="#8F8A81" text-anchor="middle">57</text>
+<text x="231" y="988.8" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="19" font-weight="400" fill="#8F8A81" text-anchor="middle">58</text>
+<text x="329" y="786.8" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="19" font-weight="400" fill="#8F8A81" text-anchor="middle">59</text>
+<text x="280" y="904.8" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="19" font-weight="400" fill="#8F8A81" text-anchor="middle">60</text>
+<text x="280" y="107.8" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="19" font-weight="400" fill="#8F8A81" text-anchor="middle">61</text>
+<text x="246" y="338.8" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="19" font-weight="400" fill="#625C52" text-anchor="middle">62</text>
+<text x="314" y="107.8" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="19" font-weight="400" fill="#8F8A81" text-anchor="middle">63</text>
+<text x="246" y="107.8" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="19" font-weight="400" fill="#8F8A81" text-anchor="middle">64</text></g>
+<rect width="680" height="811" rx="0" filter="url(#grain)" opacity=".13"/>
+<text x="30" y="781" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="14" font-weight="300" fill="#A9A49B" text-anchor="start">台灣時間 20:00 的天體位置</text>
+</svg>

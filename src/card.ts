@@ -1,6 +1,6 @@
 import { SIZE } from './bodygraph/layout.ts';
 import { renderBodyGraph } from './bodygraph/render.ts';
-import { ECLIPSE_DEFS, LANDSCAPE_RING, renderEclipse } from './eclipse.ts';
+import { ECLIPSE_DEFS, renderEclipse } from './eclipse.ts';
 import type { BodyName, Transit } from './ephemeris/transit.ts';
 import { hexagramLines } from './hexagram.ts';
 import { moonPhase } from './moon.ts';
@@ -18,6 +18,16 @@ const LEFT = 804;
 const RIGHT = 1220;
 const COLUMN = 220;
 const COLUMN_WIDTH = RIGHT - LEFT - COLUMN;
+
+/**
+ * README 把卡片拆成圓盤與文字兩塊同樣大小的圖：電腦夠寬就並排，手機放不下就上下排列。
+ * 820px 剛好放得進電腦版 README 的內容寬度。
+ */
+export const PANEL_WIDTH = 410;
+/** 保留小數，比例才會和圖檔的顯示大小一致，邊緣不會透出一絲背景。 */
+const panelHeight = (width: number) => Number(((width * 489) / PANEL_WIDTH).toFixed(2));
+const DISC_PANEL = 680;
+export const TEXT_PANEL = 570;
 
 const BODY_LABELS: Record<BodyName, string> = {
   sun: '太陽', earth: '地球', moon: '月亮',
@@ -52,7 +62,7 @@ export function describe(transit: Transit) {
   };
 }
 
-export type Described = ReturnType<typeof describe>['main'][number];
+type Described = ReturnType<typeof describe>['main'][number];
 
 export function weekday(date: string): string {
   return `星期${'日一二三四五六'[new Date(`${date}T00:00:00Z`).getUTCDay()]}`;
@@ -66,7 +76,7 @@ export function clauses(theme: string): string[] {
 }
 
 /** 閘門對應的六爻，當日啟動的爻最亮。 */
-export function hexagram(right: number, y: number, width: number, gate: number, activeLine: number): string {
+function hexagram(right: number, y: number, width: number, gate: number, activeLine: number): string {
   const [height, gap] = [width / 12, width / 7];
   const half = width * 0.42;
   return hexagramLines(gate)
@@ -87,12 +97,12 @@ interface CardDocument {
   height: number;
   /** 圖檔本身的顯示寬度，預設與座標相同。 */
   displayWidth?: number;
-  radius: number;
+  radius?: number;
   body: string[];
 }
 
-/** 橫式與直式共用的 SVG 外框。 */
-export function cardDocument({ date, main, width, height, displayWidth = width, radius, body }: CardDocument): string {
+/** 整張與兩塊卡片共用的 SVG 外框。 */
+function cardDocument({ date, main, width, height, displayWidth = width, radius = 0, body }: CardDocument): string {
   const title = `${date} 人類圖流日：${main.map((b) => `${b.label} ${b.position} ${b.name}`).join('、')}`;
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${displayWidth}" height="${Math.round((height * displayWidth) / width)}" role="img" aria-label="${escapeXml(title)}">
 <title>${escapeXml(title)}</title>
@@ -103,21 +113,29 @@ ${body.join('\n')}
 `;
 }
 
-/** 電腦用的橫式卡片。 */
-export function renderCard(date: string, transit: Transit): string {
-  const { main, bodies, channels } = describe(transit);
+const grain = (width: number, height: number, radius = 0) =>
+  `<rect width="${width}" height="${height}" rx="${radius}" filter="url(#grain)" opacity=".13"/>`;
+
+const footnote = (x: number, y: number) => text(x, y, '台灣時間 20:00 的天體位置', { size: 14, fill: COLOR.soft });
+
+/** 日蝕圓盤與站在裡面的人體圖。 */
+function disc(transit: Transit, x: number, y: number, fade = 0): string[] {
+  const figureX = x - (SIZE.width / 2) * FIGURE_SCALE;
+  const figureY = y - (SIZE.height / 2) * FIGURE_SCALE;
+  return [
+    `<g transform="translate(${x} ${y})">${renderEclipse(describe(transit).bodies, fade)}</g>`,
+    `<g transform="translate(${figureX} ${figureY}) scale(${FIGURE_SCALE})">${renderBodyGraph(transit)}</g>`,
+  ];
+}
+
+/** 右側的文字欄，座標以整張卡片為準。 */
+function words(date: string, transit: Transit): string[] {
+  const { main, channels } = describe(transit);
   const [sun, earth, moon] = main as [Described, Described, Described];
   const out: string[] = [];
   // 字越大筆畫越細，字距也跟著放寬。
   const display = (x: number, y: number, s: string, size: number, spacing: number) =>
     out.push(text(x, y, s, { size, weight: 200, spacing }));
-
-  out.push(`<g transform="translate(${DISC_X} ${DISC_Y})">${renderEclipse(bodies, LANDSCAPE_RING)}</g>`);
-  const figureX = DISC_X - (SIZE.width / 2) * FIGURE_SCALE;
-  const figureY = DISC_Y - (SIZE.height / 2) * FIGURE_SCALE;
-  out.push(`<g transform="translate(${figureX} ${figureY}) scale(${FIGURE_SCALE})">${renderBodyGraph(transit)}</g>`);
-  out.push(`<rect width="${WIDTH}" height="${HEIGHT}" rx="10" filter="url(#grain)" opacity=".13"/>`);
-  out.push(text(40, HEIGHT - 32, '台灣時間 20:00 的天體位置', { size: 14, fill: COLOR.soft }));
 
   out.push(text(LEFT, 68, '人類圖流日', { size: 17, fill: COLOR.soft, spacing: 3 }));
   out.push(text(RIGHT, 68, `${date.replaceAll('-', '.')} ${weekday(date)}`, { size: 17, fill: COLOR.soft, anchor: 'end' }));
@@ -144,9 +162,11 @@ export function renderCard(date: string, transit: Transit): string {
 
   out.push(rule(538));
   out.push(text(LEFT, 576, channels.length ? '接通的通道' : '今天沒有接通的通道', { size: 16, fill: COLOR.soft }));
+  // 少數日子會接通 7、8 條，列距縮小才放得下。
+  const pitch = channels.length > 6 ? 27 : 33;
   channels.forEach((c, i) => {
     const x = LEFT + (i % 2) * COLUMN;
-    const y = 612 + Math.floor(i / 2) * 33;
+    const y = 612 + Math.floor(i / 2) * pitch;
     out.push(text(x, y, c.key, { size: 21, fill: COLOR.soft }));
     out.push(text(x + 68, y, c.name, { size: 23 }));
     // 三條以上只列名稱，說明留在 README，版面高度才能每天一致。
@@ -154,5 +174,27 @@ export function renderCard(date: string, transit: Transit): string {
     if (channels.length === 2) clauses(c.theme).forEach((line, n) => out.push(text(x, y + 31 + n * 25, line, { size: 17, spacing: 0.6 })));
   });
 
-  return cardDocument({ date, main, width: WIDTH, height: HEIGHT, radius: 10, body: out });
+  return out;
+}
+
+/** 完整的橫式卡片。 */
+export function renderCard(date: string, transit: Transit): string {
+  const body = [...disc(transit, DISC_X, DISC_Y), grain(WIDTH, HEIGHT, 10), footnote(40, HEIGHT - 32), ...words(date, transit)];
+  return cardDocument({ date, main: describe(transit).main, width: WIDTH, height: HEIGHT, radius: 10, body });
+}
+
+/** README 左塊（手機在上）：圓盤與人體圖。 */
+export function renderDiscPanel(date: string, transit: Transit): string {
+  const height = panelHeight(DISC_PANEL);
+  const center = DISC_PANEL / 2;
+  const body = [...disc(transit, center, height / 2, center), grain(DISC_PANEL, height), footnote(30, height - 30)];
+  return cardDocument({ date, main: describe(transit).main, width: DISC_PANEL, height, displayWidth: PANEL_WIDTH, body });
+}
+
+/** README 右塊（手機在下）：文字欄置中。 */
+export function renderTextPanel(date: string, transit: Transit): string {
+  const height = panelHeight(TEXT_PANEL);
+  const x = (TEXT_PANEL - (RIGHT - LEFT)) / 2 - LEFT;
+  const body = [grain(TEXT_PANEL, height), `<g transform="translate(${x} -33)">`, ...words(date, transit), '</g>'];
+  return cardDocument({ date, main: describe(transit).main, width: TEXT_PANEL, height, displayWidth: PANEL_WIDTH, body });
 }

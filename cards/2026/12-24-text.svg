@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 570 679.83" width="410" height="489" role="img" aria-label="2026-12-24 人類圖流日：太陽 10.5 自我行為、地球 15.5 極端、月亮 52.6 靜止">
+<title>2026-12-24 人類圖流日：太陽 10.5 自我行為、地球 15.5 極端、月亮 52.6 靜止</title>
+<defs>
+<radialGradient id="corona" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="520">
+<stop offset="0.515" stop-color="#F3E9D6" stop-opacity=".62"/>
+<stop offset="0.546" stop-color="#E9DCC5" stop-opacity=".27"/>
+<stop offset="0.631" stop-color="#D9CBB4" stop-opacity=".1"/>
+<stop offset="0.785" stop-color="#C9BCA8" stop-opacity=".03"/>
+<stop offset="1" stop-color="#C9BCA8" stop-opacity="0"/></radialGradient>
+<linearGradient id="fall" gradientUnits="userSpaceOnUse" x1="0" y1="-328" x2="0" y2="328">
+<stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#fff" stop-opacity=".34"/><stop offset="1" stop-color="#fff" stop-opacity=".1"/></linearGradient>
+<mask id="dusk" maskUnits="userSpaceOnUse" x="-520" y="-520" width="1040" height="1040"><rect x="-520" y="-520" width="1040" height="1040" fill="url(#fall)"/></mask>
+<radialGradient id="flare"><stop offset="0" stop-color="#FFFDF6"/><stop offset=".08" stop-color="#FFF8E8" stop-opacity=".85"/><stop offset=".3" stop-color="#F3E6CC" stop-opacity=".22"/><stop offset="1" stop-color="#F3E6CC" stop-opacity="0"/></radialGradient>
+<linearGradient id="limb" gradientUnits="userSpaceOnUse" x1="0" y1="-268" x2="0" y2="268">
+<stop offset="0" stop-color="#FFFBF0"/><stop offset=".5" stop-color="#EFE9DD" stop-opacity=".45"/><stop offset="1" stop-color="#EFE9DD" stop-opacity=".22"/></linearGradient>
+<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 .93  0 0 0 0 .9  0 0 0 0 .85  0 0 0 -.9 .52"/></filter></defs>
+<rect width="570" height="679.83" rx="0" fill="#0A0A0C"/>
+<rect width="570" height="679.83" rx="0" filter="url(#grain)" opacity=".13"/>
+<g transform="translate(-727 -33)">
+<text x="804" y="68" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="17" font-weight="300" fill="#A9A49B" text-anchor="start" letter-spacing="3">人類圖流日</text>
+<text x="1220" y="68" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="17" font-weight="300" fill="#A9A49B" text-anchor="end">2026.12.24 星期四</text>
+<text x="804" y="158" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="17" font-weight="300" fill="#A9A49B" text-anchor="start">太陽</text>
+<text x="850" y="160" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="26" font-weight="300" fill="#EFE9DD" text-anchor="start">10.5</text>
+<text x="1162" y="158" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="17" font-weight="300" fill="#A9A49B" text-anchor="end">履卦</text>
+<rect x="1178.0" y="189.5" width="42.0" height="3.5" fill="#55524E"/><rect x="1178.0" y="180.0" width="42.0" height="3.5" fill="#55524E"/><rect x="1178.0" y="170.5" width="17.6" height="3.5" fill="#55524E"/><rect x="1202.4" y="170.5" width="17.6" height="3.5" fill="#55524E"/><rect x="1178.0" y="161.0" width="42.0" height="3.5" fill="#55524E"/><rect x="1178.0" y="151.5" width="42.0" height="3.5" fill="#EFE9DD"/><rect x="1178.0" y="142.0" width="42.0" height="3.5" fill="#55524E"/>
+<text x="801" y="242" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="66" font-weight="200" fill="#EFE9DD" text-anchor="start" letter-spacing="3">自我行為</text>
+<text x="804" y="294" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="21" font-weight="300" fill="#EFE9DD" text-anchor="start" letter-spacing="0.6">照自己的樣子生活，先好好喜歡自己</text>
+<path d="M804 338H1220" stroke="#34322F"/>
+<text x="804" y="386" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="16" font-weight="300" fill="#A9A49B" text-anchor="start">地球</text>
+<text x="846" y="387" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="22" font-weight="300" fill="#EFE9DD" text-anchor="start">15.5</text>
+<rect x="974.0" y="399.4" width="10.9" height="2.2" fill="#55524E"/><rect x="989.1" y="399.4" width="10.9" height="2.2" fill="#55524E"/><rect x="974.0" y="393.5" width="10.9" height="2.2" fill="#55524E"/><rect x="989.1" y="393.5" width="10.9" height="2.2" fill="#55524E"/><rect x="974.0" y="387.6" width="26.0" height="2.2" fill="#55524E"/><rect x="974.0" y="381.8" width="10.9" height="2.2" fill="#55524E"/><rect x="989.1" y="381.8" width="10.9" height="2.2" fill="#55524E"/><rect x="974.0" y="375.9" width="10.9" height="2.2" fill="#EFE9DD"/><rect x="989.1" y="375.9" width="10.9" height="2.2" fill="#EFE9DD"/><rect x="974.0" y="370.0" width="10.9" height="2.2" fill="#55524E"/><rect x="989.1" y="370.0" width="10.9" height="2.2" fill="#55524E"/>
+<text x="803" y="440" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="36" font-weight="200" fill="#EFE9DD" text-anchor="start" letter-spacing="1.5">極端</text>
+<text x="804" y="476" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="18" font-weight="300" fill="#EFE9DD" text-anchor="start" letter-spacing="0.6">每個人的步調不同</text>
+<text x="804" y="503" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="18" font-weight="300" fill="#EFE9DD" text-anchor="start" letter-spacing="0.6">接納彼此的差異</text>
+<circle cx="1033" cy="380" r="9" fill="#111114" stroke="#55524E" stroke-width=".75"/><path d="M1033 371A9 9 0 0 0 1033 389A8.95 9 0 0 0 1033 371Z" fill="#EFE9DD"/>
+<text x="1052" y="386" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="16" font-weight="300" fill="#A9A49B" text-anchor="start">月亮</text>
+<text x="1094" y="387" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="22" font-weight="300" fill="#EFE9DD" text-anchor="start">52.6</text>
+<rect x="1194.0" y="399.4" width="10.9" height="2.2" fill="#55524E"/><rect x="1209.1" y="399.4" width="10.9" height="2.2" fill="#55524E"/><rect x="1194.0" y="393.5" width="10.9" height="2.2" fill="#55524E"/><rect x="1209.1" y="393.5" width="10.9" height="2.2" fill="#55524E"/><rect x="1194.0" y="387.6" width="26.0" height="2.2" fill="#55524E"/><rect x="1194.0" y="381.8" width="10.9" height="2.2" fill="#55524E"/><rect x="1209.1" y="381.8" width="10.9" height="2.2" fill="#55524E"/><rect x="1194.0" y="375.9" width="10.9" height="2.2" fill="#55524E"/><rect x="1209.1" y="375.9" width="10.9" height="2.2" fill="#55524E"/><rect x="1194.0" y="370.0" width="26.0" height="2.2" fill="#EFE9DD"/>
+<text x="1023" y="440" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="36" font-weight="200" fill="#EFE9DD" text-anchor="start" letter-spacing="1.5">靜止</text>
+<text x="1024" y="476" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="18" font-weight="300" fill="#EFE9DD" text-anchor="start" letter-spacing="0.6">先讓自己靜下來</text>
+<text x="1024" y="503" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="18" font-weight="300" fill="#EFE9DD" text-anchor="start" letter-spacing="0.6">才能專心做一件事</text>
+<path d="M804 538H1220" stroke="#34322F"/>
+<text x="804" y="576" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="16" font-weight="300" fill="#A9A49B" text-anchor="start">接通的通道</text>
+<text x="804" y="612" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="21" font-weight="300" fill="#A9A49B" text-anchor="start">10-20</text>
+<text x="872" y="612" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="23" font-weight="300" fill="#EFE9DD" text-anchor="start">覺醒</text>
+<text x="804" y="646" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="18" font-weight="300" fill="#EFE9DD" text-anchor="start" letter-spacing="0.6">活在當下，照自己認同的方式生活</text>
+</g>
+</svg>
