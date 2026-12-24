@@ -6,7 +6,7 @@ import { datesBetween, momentOf } from '../src/dates.ts';
 import { CHANNELS } from '../src/ephemeris/gate-channels.ts';
 import { calculateTransit } from '../src/ephemeris/transit.ts';
 import { hexagramLines } from '../src/hexagram.ts';
-import { overlaps, placeLabels } from '../src/eclipse.ts';
+import { LANDSCAPE_RING, overlaps, placeLabels } from '../src/eclipse.ts';
 import { moonPhase } from '../src/moon.ts';
 
 const bits = (gate: number) => hexagramLines(gate).map(Number).join('');
@@ -70,11 +70,11 @@ test('月相的亮面在正確的一側，且面積符合日月夾角', () => {
 test('太陽固定在正上方，天體標籤互不重疊，也都留在版面內', () => {
   for (const date of datesBetween('2026-12-23', '2028-12-31')) {
     const { bodies } = calculateTransit(momentOf(date));
-    const placed = placeLabels(bodies.map((b) => b.longitude - bodies[0]!.longitude));
+    const placed = placeLabels(bodies.map((b) => b.longitude - bodies[0]!.longitude), LANDSCAPE_RING);
     assert.ok(Math.abs(placed[0]!.x) < 1e-6 && placed[0]!.y < 0, date);
     placed.forEach((p, i) => {
       assert.ok(Math.abs(p.x) <= 370 && Math.abs(p.y) <= 335, `${date} ${bodies[i]!.body} 超出版面`);
-      for (const q of placed.slice(i + 1)) assert.ok(!overlaps(p, q), `${date} ${bodies[i]!.body} 重疊`);
+      for (const q of placed.slice(i + 1)) assert.ok(!overlaps(p, q, LANDSCAPE_RING), `${date} ${bodies[i]!.body} 重疊`);
     });
   }
 });
