@@ -14,7 +14,7 @@
     "typecheck": "tsc"
   },
   "dependencies": {
-    "astronomia": "4.2.0"
+    "astronomia": "4.3.1"
   },
   "devDependencies": {
     "@types/node": "^24.19.5",
