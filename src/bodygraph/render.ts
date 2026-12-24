@@ -15,8 +15,6 @@ import {
 } from './layout.ts';
 
 const CHANNEL_WIDTH = 7;
-/** 閘門數字的字級：當天啟動的，與其餘的。 */
-const GATE_SIZES = { active: GATE_LABEL.size, idle: 19 };
 
 interface Segment {
   d: string;
@@ -50,7 +48,7 @@ function integrationSegments(active: Set<number>): Segment[] {
 }
 
 /** 人體圖 SVG 片段，座標系見 layout.ts 的 SIZE。 */
-export function renderBodyGraph({ bodies, definedCenters }: Transit, sizes = GATE_SIZES): string {
+export function renderBodyGraph({ bodies, definedCenters }: Transit): string {
   const active = new Set(bodies.map((b) => b.gate));
 
   const segments = CHANNELS.filter((c) => !c.gates.every((g) => INTEGRATION_GATES.includes(g)))
@@ -79,8 +77,8 @@ export function renderBodyGraph({ bodies, definedCenters }: Transit, sizes = GAT
     const defined = definedCenters.has(center);
     const [x, y] = labelPoint(gate, center);
     const style = active.has(gate)
-      ? { size: sizes.active, weight: 500, fill: defined ? COLOR.disc : COLOR.light }
-      : { size: sizes.idle, weight: 400, fill: defined ? COLOR.dimOnPale : COLOR.dim };
+      ? { size: GATE_LABEL.size, weight: 500, fill: defined ? COLOR.disc : COLOR.light }
+      : { size: 19, weight: 400, fill: defined ? COLOR.dimOnPale : COLOR.dim };
     return text(x, y + style.size * 0.36, key, { ...style, anchor: 'middle' });
   });
 
