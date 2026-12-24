@@ -38,11 +38,12 @@ for (const d of past) {
 const { main, channels } = describe(transit);
 const recent = past.slice(-7).reverse();
 const block = [
+  // 直式放在 img：有些手機程式不會處理 source 的相對路徑，選到它就會變成空白。
   // 1012px 是 GitHub 由平板切換到電腦版面的寬度。
   '<p align="center">',
   '<picture>',
-  `<source media="(max-width: 1011px)" srcset="${cardPath(date, '-portrait')}">`,
-  `<img src="${cardPath(date)}" alt="${date} 人類圖流日卡，重點同下方文字">`,
+  `<source media="(min-width: 1012px)" srcset="${cardPath(date)}">`,
+  `<img src="${cardPath(date, '-portrait')}" alt="${date} 人類圖流日卡，重點同下方文字">`,
   '</picture>',
   '</p>',
   '',
