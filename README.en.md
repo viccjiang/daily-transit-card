@@ -8,7 +8,7 @@
 [![Node.js 24+](https://img.shields.io/badge/Node.js-24%2B-333?logo=nodedotjs&logoColor=white)](https://nodejs.org)
 [![TypeScript](https://img.shields.io/badge/TypeScript-333?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
 
-A Human Design transit card that updates itself every morning. A transit shows where the Sun, Moon, and planets fall among the 64 gates on a given day. It is the same for everyone and is not a personal chart.
+A Human Design transit card that updates itself every day, just after midnight Taiwan time. A transit shows where the Sun, Moon, and planets fall among the 64 gates on a given day. It is the same for everyone and is not a personal chart.
 
 ![Today's transit card](cards/latest.svg)
 
@@ -32,7 +32,7 @@ The text on the cards is in Traditional Chinese. All cards are kept in [cards/](
 
 ## How it works
 
-GitHub Actions runs at around 06:17 Taiwan time every day. It calculates the transit, draws the SVG cards, and updates the Chinese README. Everything is calculated within the run, with no external API calls. Scheduled runs can be delayed, and any missed days are filled in on the next run.
+GitHub Actions runs at around 00:17 Taiwan time every day. It calculates the transit, draws the SVG cards, and updates the Chinese README. Everything is calculated within the run, with no external API calls. Scheduled runs can be delayed, and any missed days are filled in on the next run.
 
 | Path | Contents |
 | --- | --- |

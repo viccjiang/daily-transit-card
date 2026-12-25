@@ -8,7 +8,7 @@
 [![Node.js 24 以上](https://img.shields.io/badge/Node.js-24%2B-333?logo=nodedotjs&logoColor=white)](https://nodejs.org)
 [![TypeScript](https://img.shields.io/badge/TypeScript-333?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
 
-每天早上自動更新的人類圖流日。流日是當天天體落在 64 閘門的位置，所有人都一樣，不是個人圖。
+每天凌晨自動更新的人類圖流日。流日是當天天體落在 64 閘門的位置，所有人都一樣，不是個人圖。
 
 <!-- card:start -->
 <p align="center"><img src="cards/2026/12-25-disc.svg" width="410" align="top" alt="2026-12-25 日蝕圓盤與人體圖"><img src="cards/2026/12-25-text.svg" width="410" align="top" alt="2026-12-25 人類圖流日卡，重點同下方文字"></p>
@@ -46,7 +46,7 @@
 
 ## 運作方式
 
-GitHub Actions 每天台灣時間 06:17 左右計算當天的流日，產生 SVG 並更新這份 README。計算全在本機完成，不呼叫外部 API。排程可能延遲，漏跑的日子會在下次執行時補上卡片。
+GitHub Actions 每天台灣時間 00:17 左右計算當天的流日，產生 SVG 並更新這份 README。計算全在本機完成，不呼叫外部 API。排程可能延遲，漏跑的日子會在下次執行時補上卡片。
 
 | 位置 | 內容 |
 | --- | --- |
