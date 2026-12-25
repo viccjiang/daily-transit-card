@@ -3,6 +3,7 @@
 [繁體中文](README.md) | English
 
 [![Daily card](https://img.shields.io/github/actions/workflow/status/viccjiang/daily-transit-card/daily-card.yml?branch=main&label=daily%20card)](https://github.com/viccjiang/daily-transit-card/actions/workflows/daily-card.yml)
+[![Latest version](https://img.shields.io/github/v/release/viccjiang/daily-transit-card?label=version&color=333)](https://github.com/viccjiang/daily-transit-card/releases/latest)
 [![Code license: MIT](https://img.shields.io/badge/code_license-MIT-333)](LICENSE)
 [![Node.js 24+](https://img.shields.io/badge/Node.js-24%2B-333?logo=nodedotjs&logoColor=white)](https://nodejs.org)
 [![TypeScript](https://img.shields.io/badge/TypeScript-333?logo=typescript&logoColor=white)](https://www.typescriptlang.org)

@@ -3,6 +3,7 @@
 繁體中文 | [English](README.en.md)
 
 [![人類圖流日卡](https://img.shields.io/github/actions/workflow/status/viccjiang/daily-transit-card/daily-card.yml?branch=main&label=%E4%BA%BA%E9%A1%9E%E5%9C%96%E6%B5%81%E6%97%A5%E5%8D%A1)](https://github.com/viccjiang/daily-transit-card/actions/workflows/daily-card.yml)
+[![最新版本](https://img.shields.io/github/v/release/viccjiang/daily-transit-card?label=%E7%89%88%E6%9C%AC&color=333)](https://github.com/viccjiang/daily-transit-card/releases/latest)
 [![程式碼授權：MIT](https://img.shields.io/badge/%E7%A8%8B%E5%BC%8F%E7%A2%BC%E6%8E%88%E6%AC%8A-MIT-333)](LICENSE)
 [![Node.js 24 以上](https://img.shields.io/badge/Node.js-24%2B-333?logo=nodedotjs&logoColor=white)](https://nodejs.org)
 [![TypeScript](https://img.shields.io/badge/TypeScript-333?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
