@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 570 680" width="410" height="489" role="img" aria-label="2026-12-23 人類圖流日：太陽 10.4 自我行為、地球 15.4 極端、月亮 12.2 謹慎">
-<title>2026-12-23 人類圖流日：太陽 10.4 自我行為、地球 15.4 極端、月亮 12.2 謹慎</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 570 679.83" width="410" height="489" role="img" aria-label="2026-12-23 人類圖流日：太陽 10.4 自我行為、地球 15.4 極端、月亮 45.2 收集者">
+<title>2026-12-23 人類圖流日：太陽 10.4 自我行為、地球 15.4 極端、月亮 45.2 收集者</title>
 <defs>
 <radialGradient id="corona" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="520">
 <stop offset="0.515" stop-color="#F3E9D6" stop-opacity=".62"/>
@@ -14,8 +14,8 @@
 <linearGradient id="limb" gradientUnits="userSpaceOnUse" x1="0" y1="-268" x2="0" y2="268">
 <stop offset="0" stop-color="#FFFBF0"/><stop offset=".5" stop-color="#EFE9DD" stop-opacity=".45"/><stop offset="1" stop-color="#EFE9DD" stop-opacity=".22"/></linearGradient>
 <filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 .93  0 0 0 0 .9  0 0 0 0 .85  0 0 0 -.9 .52"/></filter></defs>
-<rect width="570" height="680" rx="0" fill="#0A0A0C"/>
-<rect width="570" height="680" rx="0" filter="url(#grain)" opacity=".13"/>
+<rect width="570" height="679.83" rx="0" fill="#0A0A0C"/>
+<rect width="570" height="679.83" rx="0" filter="url(#grain)" opacity=".13"/>
 <g transform="translate(-727 -33)">
 <text x="804" y="68" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="17" font-weight="300" fill="#A9A49B" text-anchor="start" letter-spacing="3">人類圖流日</text>
 <text x="1220" y="68" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="17" font-weight="300" fill="#A9A49B" text-anchor="end">2026.12.23 星期三</text>
@@ -32,13 +32,13 @@
 <text x="803" y="440" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="36" font-weight="200" fill="#EFE9DD" text-anchor="start" letter-spacing="1.5">極端</text>
 <text x="804" y="476" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="18" font-weight="300" fill="#EFE9DD" text-anchor="start" letter-spacing="0.6">每個人的步調不同</text>
 <text x="804" y="503" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="18" font-weight="300" fill="#EFE9DD" text-anchor="start" letter-spacing="0.6">接納彼此的差異</text>
-<circle cx="1033" cy="380" r="9" fill="#111114" stroke="#55524E" stroke-width=".75"/><path d="M1033 371A9 9 0 0 1 1033 389A8.91 9 0 0 1 1033 371Z" fill="#EFE9DD"/>
+<circle cx="1033" cy="380" r="9" fill="#111114" stroke="#55524E" stroke-width=".75"/><path d="M1033 371A9 9 0 0 1 1033 389A8.78 9 0 0 1 1033 371Z" fill="#EFE9DD"/>
 <text x="1052" y="386" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="16" font-weight="300" fill="#A9A49B" text-anchor="start">月亮</text>
-<text x="1094" y="387" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="22" font-weight="300" fill="#EFE9DD" text-anchor="start">12.2</text>
-<rect x="1194.0" y="399.4" width="10.9" height="2.2" fill="#55524E"/><rect x="1209.1" y="399.4" width="10.9" height="2.2" fill="#55524E"/><rect x="1194.0" y="393.5" width="10.9" height="2.2" fill="#EFE9DD"/><rect x="1209.1" y="393.5" width="10.9" height="2.2" fill="#EFE9DD"/><rect x="1194.0" y="387.6" width="10.9" height="2.2" fill="#55524E"/><rect x="1209.1" y="387.6" width="10.9" height="2.2" fill="#55524E"/><rect x="1194.0" y="381.8" width="26.0" height="2.2" fill="#55524E"/><rect x="1194.0" y="375.9" width="26.0" height="2.2" fill="#55524E"/><rect x="1194.0" y="370.0" width="26.0" height="2.2" fill="#55524E"/>
-<text x="1023" y="440" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="36" font-weight="200" fill="#EFE9DD" text-anchor="start" letter-spacing="1.5">謹慎</text>
-<text x="1024" y="476" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="18" font-weight="300" fill="#EFE9DD" text-anchor="start" letter-spacing="0.6">有心情再開口</text>
-<text x="1024" y="503" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="18" font-weight="300" fill="#EFE9DD" text-anchor="start" letter-spacing="0.6">話會更有感染力</text>
+<text x="1094" y="387" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="22" font-weight="300" fill="#EFE9DD" text-anchor="start">45.2</text>
+<rect x="1194.0" y="399.4" width="10.9" height="2.2" fill="#55524E"/><rect x="1209.1" y="399.4" width="10.9" height="2.2" fill="#55524E"/><rect x="1194.0" y="393.5" width="10.9" height="2.2" fill="#EFE9DD"/><rect x="1209.1" y="393.5" width="10.9" height="2.2" fill="#EFE9DD"/><rect x="1194.0" y="387.6" width="10.9" height="2.2" fill="#55524E"/><rect x="1209.1" y="387.6" width="10.9" height="2.2" fill="#55524E"/><rect x="1194.0" y="381.8" width="26.0" height="2.2" fill="#55524E"/><rect x="1194.0" y="375.9" width="26.0" height="2.2" fill="#55524E"/><rect x="1194.0" y="370.0" width="10.9" height="2.2" fill="#55524E"/><rect x="1209.1" y="370.0" width="10.9" height="2.2" fill="#55524E"/>
+<text x="1023" y="440" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="36" font-weight="200" fill="#EFE9DD" text-anchor="start" letter-spacing="1.5">收集者</text>
+<text x="1024" y="476" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="18" font-weight="300" fill="#EFE9DD" text-anchor="start" letter-spacing="0.6">管理好手上的資源</text>
+<text x="1024" y="503" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="18" font-weight="300" fill="#EFE9DD" text-anchor="start" letter-spacing="0.6">也分給需要的人</text>
 <path d="M804 538H1220" stroke="#34322F"/>
 <text x="804" y="576" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="16" font-weight="300" fill="#A9A49B" text-anchor="start">接通的通道</text>
 <text x="804" y="612" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="21" font-weight="300" fill="#A9A49B" text-anchor="start">10-20</text>

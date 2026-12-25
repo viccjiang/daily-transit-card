@@ -16,13 +16,13 @@ The text on the cards is in Traditional Chinese. All cards are kept in [cards/](
 
 ## Reading the card
 
-Human Design divides the circle of the sky into 64 gates. Each gate stands for a theme and is split into 6 lines.
+Human Design divides the circle of the sky into 64 gates, numbered to match the 64 hexagrams of the I Ching. Gate 10, for example, is hexagram 10, Lü (Treading). Each gate stands for a theme and is split into 6 lines.
 
 - The large title is the gate the Sun is in, which sets the theme of the day. The number above it is the position: `10.4`, for example, means gate 10, line 4. In the I Ching hexagram on the right, the brightest line is the line of the day, counted from the bottom.
 - The disc is a solar eclipse. The Sun is fixed at the top, and the other bodies are placed around the rim at their actual positions. Earth sits at the bottom, directly opposite the Sun. The marks on the rim divide the 64 gates.
 - Inside the disc is the body chart. Large, bright numbers are gates with a celestial body in them; small, dim numbers are the other gates. A channel is the line between two gates. When both ends have a celestial body, the channel connects, and the centers it joins (the solid shapes in the chart) light up.
 - The icon next to the Moon shows the actual moon phase that day.
-- Positions are calculated for 20:00 Taiwan time (12:00 UTC). The Moon moves quickly, so it may be in another gate or line at other times of the day.
+- Positions are calculated for noon Taiwan time (04:00 UTC). The Moon moves quickly, so it may be in another gate or line at other times of the day, and a channel may connect for only part of the day.
 
 ## Using it elsewhere
 
@@ -42,6 +42,7 @@ GitHub Actions runs at around 00:17 Taiwan time every day. It calculates the tra
 | `src/bodygraph/` | Body chart layout and drawing |
 | `src/eclipse.ts` | Eclipse disc and body labels |
 | `src/moon.ts` | Moon phase |
+| `src/channel-hours.ts` | Hours of the day when each channel is connected |
 | `src/card.ts` | Card layout: the full card, and the two panels used in the Chinese README |
 | `src/text.json` | Chinese text for the gates and channels |
 | `src/update.ts` | Generates the cards and updates the README |

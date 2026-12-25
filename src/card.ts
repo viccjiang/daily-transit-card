@@ -116,7 +116,7 @@ ${body.join('\n')}
 const grain = (width: number, height: number, radius = 0) =>
   `<rect width="${width}" height="${height}" rx="${radius}" filter="url(#grain)" opacity=".13"/>`;
 
-const footnote = (x: number, y: number) => text(x, y, '台灣時間 20:00 的天體位置', { size: 14, fill: COLOR.soft });
+const footnote = (x: number, y: number) => text(x, y, '台灣時間 12:00 的天體位置', { size: 14, fill: COLOR.soft });
 
 /** 日蝕圓盤與站在裡面的人體圖。 */
 function disc(transit: Transit, x: number, y: number, fade = 0): string[] {
@@ -161,14 +161,14 @@ function words(date: string, transit: Transit): string[] {
   });
 
   out.push(rule(538));
-  out.push(text(LEFT, 576, channels.length ? '接通的通道' : '今天沒有接通的通道', { size: 16, fill: COLOR.soft }));
-  // 少數日子會接通 7、8 條，列距縮小才放得下。
-  const pitch = channels.length > 6 ? 27 : 33;
+  out.push(text(LEFT, 576, channels.length ? '接通的通道' : '12:00 沒有接通的通道', { size: 16, fill: COLOR.soft }));
+  // 少數日子會接通 7 條以上，列距縮小才放得下；9 條以上連字也要縮小。
+  const [top, pitch, size] = channels.length > 8 ? [608, 21, 20] : [612, channels.length > 6 ? 27 : 33, 23];
   channels.forEach((c, i) => {
     const x = LEFT + (i % 2) * COLUMN;
-    const y = 612 + Math.floor(i / 2) * pitch;
-    out.push(text(x, y, c.key, { size: 21, fill: COLOR.soft }));
-    out.push(text(x + 68, y, c.name, { size: 23 }));
+    const y = top + Math.floor(i / 2) * pitch;
+    out.push(text(x, y, c.key, { size: size - 2, fill: COLOR.soft }));
+    out.push(text(x + 68, y, c.name, { size }));
     // 三條以上只列名稱，說明留在 README，版面高度才能每天一致。
     if (channels.length === 1) out.push(text(x, y + 34, c.theme.replace(/。$/, ''), { size: 18, spacing: 0.6 }));
     if (channels.length === 2) clauses(c.theme).forEach((line, n) => out.push(text(x, y + 31 + n * 25, line, { size: 17, spacing: 0.6 })));
