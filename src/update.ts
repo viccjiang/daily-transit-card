@@ -1,5 +1,6 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { describe, PANEL_WIDTH, renderCard, renderDiscPanel, renderTextPanel, weekday } from './card.ts';
+import { channelHours, hoursLabel } from './channel-hours.ts';
+import { channelTexts, describe, PANEL_WIDTH, renderCard, renderDiscPanel, renderTextPanel, weekday } from './card.ts';
 import { datesBetween, FIRST_DAY, momentOf, today } from './dates.ts';
 import { calculateTransit, type Transit } from './ephemeris/transit.ts';
 
@@ -34,6 +35,15 @@ for (const d of past) {
 }
 
 const { main, channels } = describe(transit);
+// 卡片只畫中午接通的通道，README 再補上其他時段才接通的。
+const hours = channelHours(date);
+const otherChannels = [...hours.keys()]
+  .filter((key) => !channels.some((c) => c.key === key))
+  .map((key) => ({ key, ...channelTexts[key]! }));
+const channelLines = [
+  ...channels.map((c) => ({ label: '接通的通道', ...c })),
+  ...otherChannels.map((c) => ({ label: '其他時段接通', ...c })),
+].map((c) => `- ${c.label} ${c.key} **${c.name}**${hoursLabel(hours.get(c.key) ?? [])}：${c.theme}`);
 const recent = past.slice(-7).reverse();
 const panel = (suffix: string, alt: string) =>
   `<img src="${cardPath(date, suffix)}" width="${PANEL_WIDTH}" align="top" alt="${alt}">`;
@@ -45,9 +55,7 @@ const block = [
   `### ${date} ${weekday(date)}`,
   '',
   ...main.map((b) => `- ${b.label} ${b.position} **${b.name}**（${b.hexagram}卦）：${b.theme}`),
-  ...(channels.length
-    ? channels.map((c) => `- 接通的通道 ${c.key} **${c.name}**：${c.theme}`)
-    : ['- 今天沒有接通的通道']),
+  ...(channelLines.length ? channelLines : ['- 今天沒有接通的通道']),
   ...(recent.length
     ? ['', `前幾天：${recent.map((d) => `[${d.slice(5)}](${cardPath(d)})`).join('、')}`]
     : []),

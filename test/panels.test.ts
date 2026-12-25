@@ -7,8 +7,8 @@ import { calculateTransit } from '../src/ephemeris/transit.ts';
 
 /** 手機上 README 內容約 358px 寬。 */
 const PHONE = 358 / TEXT_PANEL;
-/** 2031-11-23 接通 8 條通道，是二十年內最多的一天。 */
-const DATES = [...datesBetween('2027-01-01', '2027-12-31'), '2028-06-20', '2031-11-23'];
+/** 2031-11-23 接通 9 條通道，是二十年內最多的一天，隔天是 8 條。 */
+const DATES = [...datesBetween('2027-01-01', '2027-12-31'), '2028-06-20', '2031-11-23', '2031-11-24'];
 const draw = (render: typeof renderCard, date: string) => render(date, calculateTransit(momentOf(date)));
 
 /** 文字塊裡的每段文字，寬度以全形 1em、半形 0.56em 估算，座標換算到圖塊本身。 */

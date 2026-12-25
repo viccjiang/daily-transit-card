@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 570 679.83" width="410" height="489" role="img" aria-label="2026-12-24 人類圖流日：太陽 10.5 自我行為、地球 15.5 極端、月亮 52.6 靜止">
-<title>2026-12-24 人類圖流日：太陽 10.5 自我行為、地球 15.5 極端、月亮 52.6 靜止</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 570 679.83" width="410" height="489" role="img" aria-label="2026-12-24 人類圖流日：太陽 10.5 自我行為、地球 15.5 極端、月亮 15.6 極端">
+<title>2026-12-24 人類圖流日：太陽 10.5 自我行為、地球 15.5 極端、月亮 15.6 極端</title>
 <defs>
 <radialGradient id="corona" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="520">
 <stop offset="0.515" stop-color="#F3E9D6" stop-opacity=".62"/>
@@ -32,13 +32,13 @@
 <text x="803" y="440" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="36" font-weight="200" fill="#EFE9DD" text-anchor="start" letter-spacing="1.5">極端</text>
 <text x="804" y="476" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="18" font-weight="300" fill="#EFE9DD" text-anchor="start" letter-spacing="0.6">每個人的步調不同</text>
 <text x="804" y="503" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="18" font-weight="300" fill="#EFE9DD" text-anchor="start" letter-spacing="0.6">接納彼此的差異</text>
-<circle cx="1033" cy="380" r="9" fill="#111114" stroke="#55524E" stroke-width=".75"/><path d="M1033 371A9 9 0 0 0 1033 389A8.95 9 0 0 0 1033 371Z" fill="#EFE9DD"/>
+<circle cx="1033" cy="380" r="9" fill="#111114" stroke="#55524E" stroke-width=".75"/><path d="M1033 371A9 9 0 0 0 1033 389A9 9 0 0 0 1033 371Z" fill="#EFE9DD"/>
 <text x="1052" y="386" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="16" font-weight="300" fill="#A9A49B" text-anchor="start">月亮</text>
-<text x="1094" y="387" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="22" font-weight="300" fill="#EFE9DD" text-anchor="start">52.6</text>
-<rect x="1194.0" y="399.4" width="10.9" height="2.2" fill="#55524E"/><rect x="1209.1" y="399.4" width="10.9" height="2.2" fill="#55524E"/><rect x="1194.0" y="393.5" width="10.9" height="2.2" fill="#55524E"/><rect x="1209.1" y="393.5" width="10.9" height="2.2" fill="#55524E"/><rect x="1194.0" y="387.6" width="26.0" height="2.2" fill="#55524E"/><rect x="1194.0" y="381.8" width="10.9" height="2.2" fill="#55524E"/><rect x="1209.1" y="381.8" width="10.9" height="2.2" fill="#55524E"/><rect x="1194.0" y="375.9" width="10.9" height="2.2" fill="#55524E"/><rect x="1209.1" y="375.9" width="10.9" height="2.2" fill="#55524E"/><rect x="1194.0" y="370.0" width="26.0" height="2.2" fill="#EFE9DD"/>
-<text x="1023" y="440" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="36" font-weight="200" fill="#EFE9DD" text-anchor="start" letter-spacing="1.5">靜止</text>
-<text x="1024" y="476" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="18" font-weight="300" fill="#EFE9DD" text-anchor="start" letter-spacing="0.6">先讓自己靜下來</text>
-<text x="1024" y="503" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="18" font-weight="300" fill="#EFE9DD" text-anchor="start" letter-spacing="0.6">才能專心做一件事</text>
+<text x="1094" y="387" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="22" font-weight="300" fill="#EFE9DD" text-anchor="start">15.6</text>
+<rect x="1194.0" y="399.4" width="10.9" height="2.2" fill="#55524E"/><rect x="1209.1" y="399.4" width="10.9" height="2.2" fill="#55524E"/><rect x="1194.0" y="393.5" width="10.9" height="2.2" fill="#55524E"/><rect x="1209.1" y="393.5" width="10.9" height="2.2" fill="#55524E"/><rect x="1194.0" y="387.6" width="26.0" height="2.2" fill="#55524E"/><rect x="1194.0" y="381.8" width="10.9" height="2.2" fill="#55524E"/><rect x="1209.1" y="381.8" width="10.9" height="2.2" fill="#55524E"/><rect x="1194.0" y="375.9" width="10.9" height="2.2" fill="#55524E"/><rect x="1209.1" y="375.9" width="10.9" height="2.2" fill="#55524E"/><rect x="1194.0" y="370.0" width="10.9" height="2.2" fill="#EFE9DD"/><rect x="1209.1" y="370.0" width="10.9" height="2.2" fill="#EFE9DD"/>
+<text x="1023" y="440" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="36" font-weight="200" fill="#EFE9DD" text-anchor="start" letter-spacing="1.5">極端</text>
+<text x="1024" y="476" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="18" font-weight="300" fill="#EFE9DD" text-anchor="start" letter-spacing="0.6">每個人的步調不同</text>
+<text x="1024" y="503" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="18" font-weight="300" fill="#EFE9DD" text-anchor="start" letter-spacing="0.6">接納彼此的差異</text>
 <path d="M804 538H1220" stroke="#34322F"/>
 <text x="804" y="576" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="16" font-weight="300" fill="#A9A49B" text-anchor="start">接通的通道</text>
 <text x="804" y="612" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="21" font-weight="300" fill="#A9A49B" text-anchor="start">10-20</text>

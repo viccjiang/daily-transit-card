@@ -1,6 +1,5 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { momentOf } from '../src/dates.ts';
 import { longitudeToGate } from '../src/ephemeris/gate-degrees.ts';
 import { calculateTransit } from '../src/ephemeris/transit.ts';
 import { hexagramLines } from '../src/hexagram.ts';
@@ -8,10 +7,10 @@ import expected from './fixtures/jpl-longitudes.json' with { type: 'json' };
 
 const angle = (a: number, b: number) => Math.abs(((a - b + 540) % 360) - 180);
 
-// 基準值取自 NASA JPL Horizons（地心視黃經，當日春分點）；北交點由其月球軌道根數換算。
+// 基準值取自 NASA JPL Horizons（UTC 12:00 的地心視黃經，當日春分點）；北交點由其月球軌道根數換算。
 for (const [date, reference] of Object.entries(expected)) {
   test(`${date} 的天體位置與 NASA JPL 一致`, () => {
-    const bodies = new Map(calculateTransit(momentOf(date)).bodies.map((b) => [b.body as string, b]));
+    const bodies = new Map(calculateTransit(new Date(`${date}T12:00:00Z`)).bodies.map((b) => [b.body as string, b]));
     for (const [name, longitude] of Object.entries(reference)) {
       const actual = bodies.get(name)!;
       const want = longitudeToGate(longitude);

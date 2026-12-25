@@ -6,8 +6,8 @@ export function today(): string {
   return process.env.CARD_DATE || new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Taipei' }).format(new Date());
 }
 
-/** 流日的計算時刻：UTC 中午，即台灣 20:00。 */
-export const momentOf = (date: string) => new Date(`${date}T12:00:00.000Z`);
+/** 流日的計算時刻：台灣中午 12:00，最能代表一整天。 */
+export const momentOf = (date: string) => new Date(`${date}T12:00:00.000+08:00`);
 
 /** 從起始日到結束日（含）的所有日期。 */
 export function datesBetween(from: string, to: string): string[] {

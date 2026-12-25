@@ -1,6 +1,6 @@
 {
   "name": "daily-transit-card",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "每天自動更新的人類圖流日卡",
   "license": "MIT",
   "private": true,
