@@ -16,15 +16,17 @@ The text on the cards is in Traditional Chinese. All cards are kept in [cards/](
 
 ## Reading the card
 
-- The large title is the gate the Sun is in, which sets the theme of the day. `10.4` means gate 10, line 4. In the I Ching hexagram on the right, the brightest line is the line of the day, counted from the bottom.
+Human Design divides the circle of the sky into 64 gates. Each gate stands for a theme and is split into 6 lines.
+
+- The large title is the gate the Sun is in, which sets the theme of the day. The number above it is the position: `10.4`, for example, means gate 10, line 4. In the I Ching hexagram on the right, the brightest line is the line of the day, counted from the bottom.
 - The disc is a solar eclipse. The Sun is fixed at the top, and the other bodies are placed around the rim at their actual positions. Earth sits at the bottom, directly opposite the Sun. The marks on the rim divide the 64 gates.
-- Inside the disc is the body chart. Large, bright numbers are gates with a celestial body in them; small, dim numbers are the other gates. When both ends of a channel have one, the channel connects and the centers at both ends light up.
+- Inside the disc is the body chart. Large, bright numbers are gates with a celestial body in them; small, dim numbers are the other gates. A channel is the line between two gates. When both ends have a celestial body, the channel connects, and the centers it joins (the solid shapes in the chart) light up.
 - The icon next to the Moon shows the actual moon phase that day.
 - Positions are calculated for 20:00 Taiwan time (12:00 UTC). The Moon moves quickly, so it may be in another gate or line at other times of the day.
 
 ## Using it elsewhere
 
-`cards/latest.svg` is always the latest card. You can embed it in your profile or another README (this works only while the repository is public):
+`cards/latest.svg` is always the latest card. You can embed it in your profile or another README:
 
 ```markdown
 ![Today's transit card](https://raw.githubusercontent.com/viccjiang/daily-transit-card/main/cards/latest.svg)
