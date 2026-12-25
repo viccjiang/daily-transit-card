@@ -8,7 +8,7 @@
 [![Node.js 24 以上](https://img.shields.io/badge/Node.js-24%2B-333?logo=nodedotjs&logoColor=white)](https://nodejs.org)
 [![TypeScript](https://img.shields.io/badge/TypeScript-333?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
 
-每天凌晨自動更新的人類圖流日。流日是當天天體落在 64 閘門的位置，所有人都一樣，不是個人圖。
+每天凌晨自動更新的人類圖流日卡。流日是指當天太陽、月亮和行星走到人類圖的哪些位置，可以當作今天的整體氛圍來看。每個人看到的都一樣，和依出生時間計算的個人圖不同。
 
 <!-- card:start -->
 <p align="center"><img src="cards/2026/12-25-disc.svg" width="410" align="top" alt="2026-12-25 日蝕圓盤與人體圖"><img src="cards/2026/12-25-text.svg" width="410" align="top" alt="2026-12-25 人類圖流日卡，重點同下方文字"></p>

@@ -8,7 +8,7 @@
 [![Node.js 24+](https://img.shields.io/badge/Node.js-24%2B-333?logo=nodedotjs&logoColor=white)](https://nodejs.org)
 [![TypeScript](https://img.shields.io/badge/TypeScript-333?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
 
-A Human Design transit card that updates itself every day, just after midnight Taiwan time. A transit shows where the Sun, Moon, and planets fall among the 64 gates on a given day. It is the same for everyone and is not a personal chart.
+A Human Design transit card that updates itself every day, just after midnight Taiwan time. A transit shows which parts of the Human Design chart the Sun, Moon, and planets are passing through that day, so you can read it as the overall mood of the day. Everyone sees the same card, unlike a personal chart, which is calculated from your time of birth.
 
 ![Today's transit card](cards/latest.svg)
 
