@@ -17,3 +17,7 @@ export function datesBetween(from: string, to: string): string[] {
   }
   return dates;
 }
+
+/** 某一時刻在台灣的日期與時間，例如 2026-01-22 08:54。 */
+export const taiwanTime = (moment: Date) =>
+  new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Taipei', dateStyle: 'short', timeStyle: 'short' }).format(moment);

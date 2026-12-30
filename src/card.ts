@@ -14,9 +14,9 @@ const DISC_X = 400;
 const DISC_Y = HEIGHT / 2;
 const FIGURE_SCALE = 0.5;
 /** 右側文字欄，下半部分成兩欄。 */
-const LEFT = 804;
-const RIGHT = 1220;
-const COLUMN = 220;
+export const LEFT = 804;
+export const RIGHT = 1220;
+export const COLUMN = 220;
 const COLUMN_WIDTH = RIGHT - LEFT - COLUMN;
 
 /**
@@ -62,13 +62,13 @@ export function describe(transit: Transit) {
   };
 }
 
-type Described = ReturnType<typeof describe>['main'][number];
+export type Described = ReturnType<typeof describe>['main'][number];
 
 export function weekday(date: string): string {
   return `星期${'日一二三四五六'[new Date(`${date}T00:00:00Z`).getUTCDay()]}`;
 }
 
-const rule = (y: number) => `<path d="M${LEFT} ${y}H${RIGHT}" stroke="${COLOR.hair}"/>`;
+export const rule = (y: number) => `<path d="M${LEFT} ${y}H${RIGHT}" stroke="${COLOR.hair}"/>`;
 
 /** 說明固定是「前句，後句。」，窄欄拆成兩行時斷在逗號。 */
 export function clauses(theme: string): string[] {
@@ -91,8 +91,7 @@ function hexagram(right: number, y: number, width: number, gate: number, activeL
 }
 
 interface CardDocument {
-  date: string;
-  main: Described[];
+  title: string;
   width: number;
   height: number;
   /** 圖檔本身的顯示寬度，預設與座標相同。 */
@@ -101,9 +100,12 @@ interface CardDocument {
   body: string[];
 }
 
+/** 圖檔的文字說明，列出卡片上的重點天體。 */
+export const titleOf = (heading: string, bodies: Described[]) =>
+  `${heading}：${bodies.map((b) => `${b.label} ${b.position} ${b.name}`).join('、')}`;
+
 /** 整張與兩塊卡片共用的 SVG 外框。 */
-function cardDocument({ date, main, width, height, displayWidth = width, radius = 0, body }: CardDocument): string {
-  const title = `${date} 人類圖流日：${main.map((b) => `${b.label} ${b.position} ${b.name}`).join('、')}`;
+function cardDocument({ title, width, height, displayWidth = width, radius = 0, body }: CardDocument): string {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${displayWidth}" height="${Math.round((height * displayWidth) / width)}" role="img" aria-label="${escapeXml(title)}">
 <title>${escapeXml(title)}</title>
 <defs>${ECLIPSE_DEFS}</defs>
@@ -116,7 +118,9 @@ ${body.join('\n')}
 const grain = (width: number, height: number, radius = 0) =>
   `<rect width="${width}" height="${height}" rx="${radius}" filter="url(#grain)" opacity=".13"/>`;
 
-const footnote = (x: number, y: number) => text(x, y, '台灣時間 12:00 的天體位置', { size: 14, fill: COLOR.soft });
+const footnote = (x: number, y: number, content: string) => text(x, y, content, { size: 14, fill: COLOR.soft });
+const DAILY_NOTE = '台灣時間 12:00 的天體位置';
+const dailyTitle = (date: string, transit: Transit) => titleOf(`${date} 人類圖流日`, describe(transit).main);
 
 /** 日蝕圓盤與站在裡面的人體圖。 */
 function disc(transit: Transit, x: number, y: number, fade = 0): string[] {
@@ -128,14 +132,45 @@ function disc(transit: Transit, x: number, y: number, fade = 0): string[] {
   ];
 }
 
+/** 大字：字越大筆畫越細，字距也跟著放寬。 */
+export const display = (x: number, y: number, s: string, size: number, spacing: number) =>
+  text(x, y, s, { size, weight: 200, spacing });
+
+/** 半欄寬的天體：位置、卦象、閘門名稱與說明。icon 是名稱前的圖示與它佔的寬度。 */
+export function bodyCell(b: Described, x: number, y: number, icon?: { svg: string; width: number }): string[] {
+  const start = x + (icon?.width ?? 0);
+  return [
+    ...(icon ? [icon.svg] : []),
+    text(start, y, b.label, { size: 16, fill: COLOR.soft }),
+    text(start + b.label.length * 16 + 10, y + 1, b.position, { size: 22 }),
+    hexagram(x + COLUMN_WIDTH, y - 16, 26, b.gate, b.line),
+    display(x - 1, y + 54, b.name, Math.min(36, COLUMN_WIDTH / [...b.name].length - 1.5), 1.5),
+    ...clauses(b.theme).map((line, n) => text(x, y + 90 + n * 27, line, { size: 18, spacing: 0.6 })),
+  ];
+}
+
+/** 接通的通道，沒有時顯示 empty。 */
+export function channelList(channels: ReturnType<typeof describe>['channels'], top: number, empty: string): string[] {
+  const out = [text(LEFT, top, channels.length ? '接通的通道' : empty, { size: 16, fill: COLOR.soft })];
+  // 少數日子會接通 7 條以上，列距縮小才放得下；9 條以上連字也要縮小。
+  const [first, pitch, size] = channels.length > 8 ? [32, 21, 20] : [36, channels.length > 6 ? 27 : 33, 23];
+  channels.forEach((c, i) => {
+    const x = LEFT + (i % 2) * COLUMN;
+    const y = top + first + Math.floor(i / 2) * pitch;
+    out.push(text(x, y, c.key, { size: size - 2, fill: COLOR.soft }));
+    out.push(text(x + 68, y, c.name, { size }));
+    // 三條以上只列名稱，說明留在 README，版面高度才能每天一致。
+    if (channels.length === 1) out.push(text(x, y + 34, c.theme.replace(/。$/, ''), { size: 18, spacing: 0.6 }));
+    if (channels.length === 2) clauses(c.theme).forEach((line, n) => out.push(text(x, y + 31 + n * 25, line, { size: 17, spacing: 0.6 })));
+  });
+  return out;
+}
+
 /** 右側的文字欄，座標以整張卡片為準。 */
 function words(date: string, transit: Transit): string[] {
   const { main, channels } = describe(transit);
   const [sun, earth, moon] = main as [Described, Described, Described];
   const out: string[] = [];
-  // 字越大筆畫越細，字距也跟著放寬。
-  const display = (x: number, y: number, s: string, size: number, spacing: number) =>
-    out.push(text(x, y, s, { size, weight: 200, spacing }));
 
   out.push(text(LEFT, 68, '人類圖流日', { size: 17, fill: COLOR.soft, spacing: 3 }));
   out.push(text(RIGHT, 68, `${date.replaceAll('-', '.')} ${weekday(date)}`, { size: 17, fill: COLOR.soft, anchor: 'end' }));
@@ -145,56 +180,41 @@ function words(date: string, transit: Transit): string[] {
   out.push(text(LEFT + 46, 160, sun.position, { size: 26 }));
   out.push(text(RIGHT - 58, 158, `${sun.hexagram}卦`, { size: 17, fill: COLOR.soft, anchor: 'end' }));
   out.push(hexagram(RIGHT, 142, 42, sun.gate, sun.line));
-  display(LEFT - 3, 242, sun.name, 66, 3);
+  out.push(display(LEFT - 3, 242, sun.name, 66, 3));
   out.push(text(LEFT, 294, sun.theme.replace(/。$/, ''), { size: 21, spacing: 0.6 }));
 
   out.push(rule(338));
-  [earth, moon].forEach((b, i) => {
-    const x = LEFT + i * COLUMN;
-    const indent = b.body === 'moon' ? 28 : 0;
-    if (indent) out.push(moonPhase(x + 9, 380, 9, moon.longitude - sun.longitude));
-    out.push(text(x + indent, 386, b.label, { size: 16, fill: COLOR.soft }));
-    out.push(text(x + indent + 42, 387, b.position, { size: 22 }));
-    out.push(hexagram(x + COLUMN_WIDTH, 370, 26, b.gate, b.line));
-    display(x - 1, 440, b.name, Math.min(36, COLUMN_WIDTH / [...b.name].length - 1.5), 1.5);
-    clauses(b.theme).forEach((line, n) => out.push(text(x, 476 + n * 27, line, { size: 18, spacing: 0.6 })));
-  });
+  const phase = moonPhase(LEFT + COLUMN + 9, 380, 9, moon.longitude - sun.longitude);
+  out.push(...bodyCell(earth, LEFT, 386), ...bodyCell(moon, LEFT + COLUMN, 386, { svg: phase, width: 28 }));
 
-  out.push(rule(538));
-  out.push(text(LEFT, 576, channels.length ? '接通的通道' : '12:00 沒有接通的通道', { size: 16, fill: COLOR.soft }));
-  // 少數日子會接通 7 條以上，列距縮小才放得下；9 條以上連字也要縮小。
-  const [top, pitch, size] = channels.length > 8 ? [608, 21, 20] : [612, channels.length > 6 ? 27 : 33, 23];
-  channels.forEach((c, i) => {
-    const x = LEFT + (i % 2) * COLUMN;
-    const y = top + Math.floor(i / 2) * pitch;
-    out.push(text(x, y, c.key, { size: size - 2, fill: COLOR.soft }));
-    out.push(text(x + 68, y, c.name, { size }));
-    // 三條以上只列名稱，說明留在 README，版面高度才能每天一致。
-    if (channels.length === 1) out.push(text(x, y + 34, c.theme.replace(/。$/, ''), { size: 18, spacing: 0.6 }));
-    if (channels.length === 2) clauses(c.theme).forEach((line, n) => out.push(text(x, y + 31 + n * 25, line, { size: 17, spacing: 0.6 })));
-  });
-
+  out.push(rule(538), ...channelList(channels, 576, '12:00 沒有接通的通道'));
   return out;
 }
 
 /** 完整的橫式卡片。 */
 export function renderCard(date: string, transit: Transit): string {
-  const body = [...disc(transit, DISC_X, DISC_Y), grain(WIDTH, HEIGHT, 10), footnote(40, HEIGHT - 32), ...words(date, transit)];
-  return cardDocument({ date, main: describe(transit).main, width: WIDTH, height: HEIGHT, radius: 10, body });
+  const body = [...disc(transit, DISC_X, DISC_Y), grain(WIDTH, HEIGHT, 10), footnote(40, HEIGHT - 32, DAILY_NOTE), ...words(date, transit)];
+  return cardDocument({ title: dailyTitle(date, transit), width: WIDTH, height: HEIGHT, radius: 10, body });
+}
+
+/** 左塊的外框：圓盤與人體圖，note 是左下角的說明。 */
+export function discPanel(title: string, transit: Transit, note: string): string {
+  const height = panelHeight(DISC_PANEL);
+  const center = DISC_PANEL / 2;
+  const body = [...disc(transit, center, height / 2, center), grain(DISC_PANEL, height), footnote(30, height - 30, note)];
+  return cardDocument({ title, width: DISC_PANEL, height, displayWidth: PANEL_WIDTH, body });
+}
+
+/** 右塊的外框：文字欄置中。 */
+export function textPanel(title: string, content: string[]): string {
+  const height = panelHeight(TEXT_PANEL);
+  const x = (TEXT_PANEL - (RIGHT - LEFT)) / 2 - LEFT;
+  const body = [grain(TEXT_PANEL, height), `<g transform="translate(${x} -33)">`, ...content, '</g>'];
+  return cardDocument({ title, width: TEXT_PANEL, height, displayWidth: PANEL_WIDTH, body });
 }
 
 /** README 左塊（手機在上）：圓盤與人體圖。 */
-export function renderDiscPanel(date: string, transit: Transit): string {
-  const height = panelHeight(DISC_PANEL);
-  const center = DISC_PANEL / 2;
-  const body = [...disc(transit, center, height / 2, center), grain(DISC_PANEL, height), footnote(30, height - 30)];
-  return cardDocument({ date, main: describe(transit).main, width: DISC_PANEL, height, displayWidth: PANEL_WIDTH, body });
-}
+export const renderDiscPanel = (date: string, transit: Transit) => discPanel(dailyTitle(date, transit), transit, DAILY_NOTE);
 
-/** README 右塊（手機在下）：文字欄置中。 */
-export function renderTextPanel(date: string, transit: Transit): string {
-  const height = panelHeight(TEXT_PANEL);
-  const x = (TEXT_PANEL - (RIGHT - LEFT)) / 2 - LEFT;
-  const body = [grain(TEXT_PANEL, height), `<g transform="translate(${x} -33)">`, ...words(date, transit), '</g>'];
-  return cardDocument({ date, main: describe(transit).main, width: TEXT_PANEL, height, displayWidth: PANEL_WIDTH, body });
-}
+/** README 右塊（手機在下）：文字欄。 */
+export const renderTextPanel = (date: string, transit: Transit) => textPanel(dailyTitle(date, transit), words(date, transit));

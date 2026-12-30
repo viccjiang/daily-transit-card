@@ -4,11 +4,13 @@ import test from 'node:test';
 import { PANEL_WIDTH, renderCard, renderDiscPanel, renderTextPanel, TEXT_PANEL } from '../src/card.ts';
 import { datesBetween, momentOf } from '../src/dates.ts';
 import { calculateTransit } from '../src/ephemeris/transit.ts';
+import { renderYearDisc, renderYearText, yearChart } from '../src/year.ts';
 
 /** 手機上 README 內容約 358px 寬。 */
 const PHONE = 358 / TEXT_PANEL;
 /** 2031-11-23 接通 9 條通道，是二十年內最多的一天，隔天是 8 條。 */
 const DATES = [...datesBetween('2027-01-01', '2027-12-31'), '2028-06-20', '2031-11-23', '2031-11-24'];
+const YEARS = Array.from({ length: 35 }, (_, i) => 2026 + i);
 const draw = (render: typeof renderCard, date: string) => render(date, calculateTransit(momentOf(date)));
 
 /** 文字塊裡的每段文字，寬度以全形 1em、半形 0.56em 估算，座標換算到圖塊本身。 */
@@ -30,8 +32,11 @@ test('兩塊一樣大，並排時才會對齊', () => {
 });
 
 test('文字塊的文字都在版面內，彼此不重疊', () => {
-  for (const date of DATES) {
-    const svg = draw(renderTextPanel, date);
+  const cards: [string, string][] = [
+    ...DATES.map((date): [string, string] => [date, draw(renderTextPanel, date)]),
+    ...YEARS.map((year): [string, string] => [`${year} 流年`, renderYearText(yearChart(year))]),
+  ];
+  for (const [date, svg] of cards) {
     assert.doesNotMatch(svg, /undefined|NaN/, date);
     const height = Number(svg.match(/viewBox="0 0 \d+ ([\d.]+)"/)![1]);
     const items = texts(svg);
@@ -48,8 +53,11 @@ test('文字塊的文字都在版面內，彼此不重疊', () => {
 });
 
 test('圓盤塊的天體標籤不會被左右邊緣切到', () => {
-  for (const date of datesBetween('2026-12-23', '2028-12-31')) {
-    const svg = draw(renderDiscPanel, date);
+  const cards: [string, string][] = [
+    ...datesBetween('2026-12-23', '2028-12-31').map((date): [string, string] => [date, draw(renderDiscPanel, date)]),
+    ...YEARS.map((year): [string, string] => [`${year} 流年`, renderYearDisc(yearChart(year))]),
+  ];
+  for (const [date, svg] of cards) {
     const half = Number(svg.match(/viewBox="0 0 (\d+) /)![1]) / 2;
     const labels = [...svg.matchAll(/<text x="([\d.-]+)"[^>]*?font-size="(13|17)"[^>]*text-anchor="middle"[^>]*>([^<]+)</g)];
     assert.equal(labels.length, 26, date);
@@ -78,9 +86,15 @@ test('兩塊合起來的文字與完整卡片相同', () => {
 test('README 只用相對路徑的一般圖片，手機 App 才能顯示', () => {
   const root = new URL('../', import.meta.url);
   const readme = readFileSync(new URL('README.md', root), 'utf8');
-  const block = readme.match(/<!-- card:start -->([\s\S]*?)<!-- card:end -->/)![1]!;
-  assert.doesNotMatch(block, /<picture|<source|https?:/);
+  const section = (name: string) => readme.match(new RegExp(`<!-- ${name}:start -->([\\s\\S]*?)<!-- ${name}:end -->`))![1]!;
+  const [block, years] = [section('card'), section('year')];
+  assert.doesNotMatch(block + years, /<picture|<source|https?:/);
   const [, disc, text] = block.match(/<p align="center"><img src="([^"]+)-disc\.svg"[^>]*><img src="([^"]+)-text\.svg"[^>]*><\/p>/)!;
   assert.equal(disc, text);
   for (const suffix of ['', '-disc', '-text']) assert.ok(existsSync(new URL(`${disc}${suffix}.svg`, root)), suffix);
+  // 流年固定兩張卡：目前與下一年。
+  const paths = [...years.matchAll(/<img src="([^"]+)"/g)].map((m) => m[1]!);
+  const first = Number(paths[0]!.match(/^cards\/(\d+)\//)![1]);
+  assert.deepEqual(paths, [first, first + 1].flatMap((y) => [`cards/${y}/year-disc.svg`, `cards/${y}/year-text.svg`]));
+  for (const path of paths) assert.ok(existsSync(new URL(path, root)), path);
 });
